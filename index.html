@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+function introWeg(){
+  var ov=document.getElementById("introOverlay");
+  if(ov){ ov.style.display="none"; }
+  try{ localStorage.setItem("doenerIntroGesehen","1"); }catch(e){}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+body{font-family:sans-serif;text-align:center;background:#e8f6ff;padding:10px;padding-top:78px;padding-bottom:115px;margin:0;color:#333;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h1{font-size:24px;margin:6px 0;color:#4a6fa5}
+h2{color:#4a6fa5;font-size:19px;margin:8px 0}
+.card{background:white;border-radius:16px;padding:10px;margin:8px 0;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #eef6ff}
+button{padding:11px 10px;font-size:14px;margin:4px 0;border-radius:999px;border:none;color:#1a5c2a;width:100%;font-family:sans-serif;font-weight:700;cursor:pointer;background:#d9f9d4;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{background:#e0e8f0!important;color:#999!important}
+.upgradeBtn{background:#d9f9d4!important;color:#1a5c2a!important}
+.upgradeBtn:disabled{background:#e0e8f0!important;color:#999!important}
+.shopBtn{background:#e0f2ff!important;color:#2a5a8a!important}
+.einstell{background:#e8eef5!important;color:#555!important}
+.testBtn{background:#fff3b0!important;color:#7a5a00!important;font-size:12px!important;padding:8px!important}
+.q{font-size:13px;background:#f0f9ff;padding:7px 10px;border-radius:10px;margin:4px 0;display:flex;justify-content:space-between}
+.upRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.upRow button{width:120px!important;height:38px!important;padding:0 6px!important;font-size:12px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#speisekarte .upRow{padding:16px 0;margin:10px 0}
+#balkenBg{background:#e0eefb;border-radius:999px;height:14px;overflow:hidden}
+#balken{height:100%;background:#7ed957;width:0%}
+#rangBanner{display:none;background:#fff3b0;padding:10px;border-radius:14px;font-weight:bold;font-size:15px;margin:8px 0}
+#aliBox{background:white;border-radius:18px;padding:10px;margin:8px 0;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #ffd6e8}
+#aliText{font-size:14px;font-weight:700;color:#555}
+#tabBar{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #e0eefb;padding:5px;z-index:100}
+.tabBtn{flex:1;background:none!important;color:#9ab0c9!important;font-size:11px;padding:8px 2px;margin:0;border-radius:12px;min-width:55px}
+.tabBtn.aktiv{color:#ff6b9d!important;background:#fff0f6!important}
+.tabBtn.frischFrei{animation:wackeln .6s 3;background:#fff3b0!important;color:#7a5a00!important}
+@keyframes wackeln{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.1)}75%{transform:rotate(6deg) scale(1.1)}}
+.tabSeite{display:none}
+.tabSeite.aktiv{display:block}
+#geldBar{position:fixed;top:0;left:0;right:0;background:#a8e6ff;padding:12px 12px;z-index:101;font-weight:800;display:flex;justify-content:space-between;align-items:center;color:#2c4a6b;border-radius:0 0 16px 16px}
+#geldBar span{font-size:13px}
+#geldTop{font-size:22px!important}
+#geldTopSek{font-size:19px!important;color:#1a5c2a}
+#geldTopRang{font-size:12px!important;font-weight:700}
+#settingsBtn{background:white!important;color:#2c4a6b!important;width:auto!important;padding:6px 10px!important;font-size:16px!important;margin:0}
+#einstellungen{position:fixed;top:64px;right:10px;z-index:102;width:240px;max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;text-align:left}
+#aliAnim{position:relative;width:90px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#spiess{font-size:60px}
+.float{position:absolute;font-weight:bold;color:#2ecc71;font-size:20px;pointer-events:none;animation:hoch .8s forwards}
+@keyframes hoch{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+.outfit-gew{border-left:4px solid #bdc3c7}.outfit-selten{border-left:4px solid #7ec8ff}.outfit-legend{border-left:4px solid #c39bff}.outfit-gott{border-left:4px solid #ffd700;background:#fffde7}
+#adFloat,#adFloat2{position:fixed;right:10px;z-index:99;width:180px!important;height:38px!important;padding:0 10px!important;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
+#adFloat{bottom:58px;background:#333;color:white}
+#adFloat2{bottom:100px;background:#ff9f1a;color:white}
+#questFloat{position:fixed;bottom:58px;left:10px;z-index:99;background:white;border:1px solid #7ed957;border-radius:14px;padding:6px 10px;font-size:12px;font-weight:700;text-align:left;max-width:130px;cursor:pointer}
+#questFloatDetail{display:none;font-weight:500;font-size:11px;color:#555;margin-top:4px}
+#zielBox{background:white;border-radius:16px;padding:12px;margin:8px 0;text-align:center;border:2px solid #a8e6ff}
+#stadtBalkenBg{background:#e0eefb;border-radius:999px;height:12px;overflow:hidden;margin:6px 0}
+#stadtBalken{height:100%;background:linear-gradient(90deg,#ff9ff3,#7ec8ff);width:0%}
+#startHinweis{background:#fff3b0;border-radius:14px;padding:10px;margin:8px 0;font-size:13px;font-weight:700}
+#doenerWrap{position:relative;display:inline-block;margin:6px 0;cursor:pointer;z-index:5;touch-action:manipulation;width:180px;height:280px}
+#spiessCSS{position:absolute;left:50%;top:0;transform:translateX(-50%);width:140px;height:260px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+#spiessStabOben{width:8px;height:22px;background:linear-gradient(90deg,#666,#ccc,#666);margin:0 auto;border-radius:4px 4px 0 0}
+#fleischBlock{position:relative;width:140px;height:200px;margin:0 auto;clip-path:polygon(12% 0,88% 0,98% 12%,100% 32%,92% 58%,78% 82%,62% 96%,52% 100%,48% 100%,38% 96%,22% 82%,8% 58%,0% 32%,2% 12%);background:repeating-linear-gradient(0deg,#7a3a17 0px,#8a441c 4px,#a85e28 7px,#c07a35 10px,#8a441c 13px,#6e2f12 16px,#9c5522 19px,#b26a30 22px,#7a3a17 25px);box-shadow:inset -14px 0 22px rgba(0,0,0,.35),inset 14px 0 22px rgba(255,220,160,.35)}
+#spiessStabUnten{width:8px;height:30px;background:linear-gradient(90deg,#666,#ddd,#666);margin:-2px auto 0 auto;border-radius:0 0 4px 4px}
+#messerMain{position:absolute;right:0;top:70px;font-size:44px;z-index:3;animation:schneidenMain .6s infinite alternate;transform:scaleX(-1)}
+@keyframes schneidenMain{from{transform:scaleX(-1) translateY(0) rotate(0)}to{transform:scaleX(-1) translateY(28px) rotate(22deg)}}
+#fleischMain{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:20px;z-index:1;animation:fallen .9s infinite}
+@keyframes fallen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(18px)}}
+#doenerWrap:active #spiessCSS{transform:translateX(-50%) scale(.94)}
+#doenerWrap.einhorn #fleischBlock{filter:hue-rotate(280deg) saturate(1.8) drop-shadow(0 0 18px #ff9ff3)}
+#doenerWrap.cooldown #spiessCSS{opacity:.5;filter:grayscale(.5)}
+.dampf{position:absolute;top:-10px;font-size:20px;animation:dampfHoch 1.8s infinite;opacity:0;pointer-events:none;z-index:1}
+@keyframes dampfHoch{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:0;transform:translateY(-32px)}}
+#cooldownBg{background:#e0eefb;border-radius:999px;height:10px;overflow:hidden;width:200px;margin:6px auto}
+#cooldownBar{height:100%;background:#ff9f1a;width:100%}
+.questTitel{font-size:13px;font-weight:700;color:#888;margin:12px 0 4px 4px;text-align:left}
+.kisteBtn{background:#fff3b0!important;color:#7a5a00!important}
+.kisteGrossBtn{background:linear-gradient(90deg,#ffd700,#ff9ff3)!important;color:#5a2a00!important}
+#storyBox{background:#fff8e1;border:2px solid #ffcc00;border-radius:14px;padding:10px;margin:8px 0;text-align:left;display:none}
+#streakBox{background:linear-gradient(90deg,#ff9f1a,#ff6b9d);color:white;border-radius:14px;padding:8px;margin:8px 0;font-weight:700;font-size:13px}
+#introOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#a8e6ff,#fff3b0);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#introOverlay h1{font-size:34px;line-height:1.2;color:#2c4a6b;margin:10px 0}
+#introOverlay p{font-size:16px;color:#555}
+#introBtn{background:#ff6b9d!important;color:white!important;font-size:18px!important;padding:16px!important;border-radius:999px!important;margin-top:20px}
+#unlockOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:998;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;overscroll-behavior:contain;touch-action:none}
+#unlockKarte{background:white;border-radius:20px;padding:22px;padding-top:38px;animation:pop .45s ease;max-width:320px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);position:relative}
+@keyframes pop{0%{transform:scale(.5) rotate(-8deg);opacity:0}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+#unlockX{position:absolute;top:8px;right:10px;width:32px!important;height:32px!important;padding:0!important;margin:0!important;background:#eee!important;color:#333!important;font-size:18px!important;border-radius:50%!important;line-height:1}
+.konfetti{position:absolute;font-size:26px;animation:konfettiFallen 1.6s forwards;pointer-events:none}
+@keyframes konfettiFallen{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(220px) rotate(180deg)}}
+#geldGross{font-size:26px;font-weight:800;color:#2c4a6b;margin:4px 0}
+#storyOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:997;display:none;align-items:flex-end;justify-content:center;padding:0;overscroll-behavior:contain;touch-action:none}
+#storyKarte{background:white;border-radius:20px 20px 0 0;padding:18px;padding-bottom:22px;max-width:420px;width:100%;height:92dvh;max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.4);animation:storyHoch .45s ease;overscroll-behavior:contain}
+@keyframes storyHoch{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#storyLangText{overflow-y:scroll;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;flex:1;min-height:0;text-align:left;font-size:14px;line-height:1.6;color:#333;white-space:pre-line;padding-right:4px}
+#storyWeiterBtn{background:#ff6b9d!important;color:white!important;font-size:16px!important;padding:14px!important;border-radius:999px!important;margin-top:12px;flex-shrink:0}
+#storyKapitel{font-size:11px;font-weight:800;color:#ff6b9d;letter-spacing:1px;text-transform:uppercase;flex-shrink:0}
+#storyTitelGross{font-size:22px;margin:4px 0 8px 0;color:#2c4a6b;line-height:1.2;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="introOverlay"><div style="font-size:80px;">🌯</div><h1>Wirst DU<br>der nächste<br><span style="color:#ff6b9d;">LEGENDÄRE<br>DÖNERBESITZER?</span></h1><p>Von Frankfort am Main bis zum Einhorn-Planeten.<br>Zeig, was du kannst!</p><button id="introBtn" onclick="introWeg()">🔥 JA, ICH WERDE ES! Los geht's!</button></div>
+<div id="storyOverlay"><div id="storyKarte"><div id="storyKapitel">Kapitel 1 • Frankfurt</div><h2 id="storyTitelGross">Der letzte Döner von Oma Leyla</h2><div id="storyLangText"></div><button id="storyWeiterBtn" onclick="storyWeiter()">⏭️ Überspringen</button></div></div>
+<div id="unlockOverlay"><div id="unlockKarte"><button id="unlockX" onclick="unlockWeg(event)">✕</button><div style="font-size:60px;" id="unlockEmoji">💥 🔓</div><h2 id="unlockTitel" style="margin:6px 0;">FREIGESCHALTET!</h2><p id="unlockText" style="font-size:14px;">Super Leistung! Wir sollten paar Upgrades machen!</p></div></div>
+<div id="geldBar"><span>💰 <span id="geldTop">0 €</span></span><span id="geldTopSek">0 €/Sek</span><span id="geldTopRang">Frankfurt</span><button id="settingsBtn" onclick="toggleEinstellungen(event)">⚙️</button></div>
+<div id="einstellungen" style="display:none;" class="card"><b>⚙️ Einstellungen</b><br><label><input type="checkbox" id="soundAn" checked onchange="toggleSound()"> 🔊 Sound</label><br><label><input type="checkbox" id="vibAn" onchange="toggleVib()"> 📳 Vibration</label><hr><b>🧪 Test-Modus</b><br><span style="font-size:11px;color:#888;">Nur zum Testen, wird vor Release entfernt.</span><button class="testBtn" onclick="testGeld(100000)">💰 +100k €</button><button class="testBtn" onclick="testGeld(5000000)">💰 +5m €</button><button class="testBtn" onclick="testNaechsteStadt()">🏙️ Nächste Stadt</button><button class="testBtn" onclick="test25Doener()">🌯 25 Döner</button><button class="testBtn" onclick="testKiste(false)">📦 +1 Kiste</button><button class="testBtn" onclick="testKiste(true)">👑 +1 Große Kiste</button><hr><b>💾 Spielstand</b><button class="einstell" onclick="spielstandExportieren()" style="font-size:12px;">📤 Exportieren (Code kopieren)</button><button class="einstell" onclick="spielstandImportieren()" style="font-size:12px;">📥 Importieren (Code einfügen)</button><button class="einstell" onclick="resetSpiel()" style="font-size:12px;">🗑️ Alles löschen</button></div>
+<h1>🌯 Döner-Imperium</h1>
+<div id="startHinweis">👆 Verkaufe 25 Döner, um Upgrades, Quests und deine Reise zu starten!<br><span style="font-size:12px;font-weight:500;">Noch <span id="startNoch">25</span> Döner bis zum Freischalten!</span></div>
+<div id="streakBox" style="display:none;">🔥 Streak: <span id="streakAnzahl">0</span> Tag(e) • Bonus: +<span id="streakBonus">0</span>% Einnahmen (Max +60%)</div>
+<div id="storyBox"><b>📖 Alis Geschichte</b><br><span id="storyText" style="font-size:13px;"></span></div>
+<div id="zielBox" style="display:none;"><b style="font-size:16px;">🎯 Nächste Stadt: <span id="zielStadt">Berlin</span></b><br><span style="font-size:13px;" id="zielText">Noch 5m € bis Berlin!</span><div id="stadtBalkenBg"><div id="stadtBalken"></div></div></div>
+<button id="adFloat" onclick="werbung()">📺 Gewinn x2 <span id="adFloatInfo"></span></button>
+<button id="adFloat2" onclick="werbungGeld()">📺 5 Min Geld <span id="adFloat2Info"></span></button>
+<div id="questFloat" onclick="toggleQuestFloat()" style="display:none;"><span>🎯 <span id="questFloatKurz">Quest</span> ▸</span><div id="questFloatDetail"><span id="questFloatText">-</span><br><span style="color:#888;" onclick="event.stopPropagation();zeigeTab('quests')">Alle Quests ansehen →</span></div></div>
+<div id="tab-spielen" class="tabSeite aktiv">
+<div id="aliBox"><div id="aliAnim"><div id="spiess">🥙</div></div><div><b>Ali 🧑‍🍳</b><br><span id="aliText">Hey Chef! Lass uns die Welt erobern!</span><br><span style="font-size:12px;color:#888;" id="werbungTimer"></span></div></div>
+<div id="einhornBanner" style="display:none;background:linear-gradient(90deg,#ff9ff3,#7ec8ff);padding:10px;border-radius:14px;font-weight:bold;margin:8px 0;">🦄 EINHORN-MODUS 3x Geld!</div>
+<div id="rangBanner"></div>
+<div id="geldGross"><span id="geld">0 €</span></div>
+<div id="balkenBg"><div id="balken"></div></div><p id="ziel" style="font-size:12px;color:#888;"></p>
+<div id="doenerWrap" onpointerdown="tippen(event)"><div id="spiessCSS"><div id="spiessStabOben"></div><div id="fleischBlock"></div><div id="spiessStabUnten"></div></div><span id="messerMain">🔪</span><span id="fleischMain">🥩</span><span class="dampf" style="left:30%;">💨</span><span class="dampf" style="left:55%;animation-delay:.6s;">💨</span></div>
+<div id="cooldownBg"><div id="cooldownBar"></div></div>
+<div id="titelBox" class="card" style="text-align:center;background:linear-gradient(90deg,#fff3b0,#ffe6f5);display:none;"><b>🏆 Dein Titel: <span id="titelName">Döner-Lehrling</span></b><br><span style="font-size:12px;" id="titelInfo">Bonus: +0%</span></div>
+</div>
+<div id="tab-upgrades" class="tabSeite">
+<div class="card" id="speisekarte"><b style="font-size:13px;">💰 Speisekarte (werden nach Freischaltung automatisch verkauft)</b>
+<div class="upRow"><div><b>🥤 Getränke <span id="getraenkLvlText">Nicht gekauft</span></b><br><span style="font-size:11px;color:#2ecc71;font-weight:700;" id="getraenkSek">Verdienst: 0 €/Sek</span></div><button class="upgradeBtn" id="getraenkBtn" onclick="upgrade('getraenk')"><span id="getraenkBtnText">2k €</span></button></div>
+<div class="upRow"><div><b>🍟 Pommes <span id="pommesLvlText">Nicht gekauft</span></b><br><span style="font-size:11px;color:#2ecc71;font-weight:700;" id="pommesSek">Verdienst: 0 €/Sek</span></div><button class="upgradeBtn" id="pommesBtn" onclick="upgrade('pommes')"><span id="pommesBtnText">4,3k €</span></button></div>
+<div class="upRow"><div><b>🫓 Lahmacun <span id="lahmacunLvlText">Nicht gekauft</span></b><br><span style="font-size:11px;color:#2ecc71;font-weight:700;" id="lahmacunSek">Verdienst: 0 €/Sek</span></div><button class="upgradeBtn" id="lahmacunBtn" onclick="upgrade('lahmacun')"><span id="lahmacunBtnText">8,6k €</span></button></div>
+<div class="upRow"><div><b>🍔 Burger + Pommes <span id="burgerLvlText">Nicht gekauft</span></b><br><span style="font-size:11px;color:#2ecc71;font-weight:700;" id="burgerSek">Verdienst: 0 €/Sek</span></div><button class="upgradeBtn" id="burgerBtn" onclick="upgrade('burger')"><span id="burgerBtnText">17,1k €</span></button></div>
+<div class="upRow" id="einhornRow" style="display:none;"><div><b>🦄 Einhorn-Döner</b></div><button class="upgradeBtn" id="einhornBtn2" onclick="einhornKaufen()">500m €</button></div>
+</div>
+<div class="card"><b style="font-size:13px;">🔬 Ausstattung</b>
+<div class="upRow"><div><b>🔪 Dönermesser Lv <span id="grillLvl">0</span></b><br><span style="font-size:11px;color:#888;">Bringt: +15% Gewinn pro Klick pro Level</span></div><button class="upgradeBtn" id="grillBtn" onclick="upgrade('grill')"><span id="grillKosten">150 €</span></button></div>
+<div class="upRow"><div><b>🤖 Der Gerät</b><br><span style="font-size:11px;color:#888;">Döner produziert sich superschnell</span></div><button class="upgradeBtn" id="kasseBtn" onclick="upgrade('kasse')"><span id="kasseBtnText">35k €</span></button></div>
+<div class="upRow"><div><b>🏪 Stände: <span id="standAnzahl">1</span> • Multi: x<span id="standMulti">1</span></b><br><span style="font-size:11px;color:#888;">Bringt: Jeder weitere Stand x2 Gewinn auf alles</span><br><span style="font-size:11px;color:#888;" id="standLockText">🔒 Erst ab Berlin offen</span></div><button class="upgradeBtn" id="standBtn" onclick="kaufStand()"><span id="standKosten">150k €</span></button></div>
+<div class="upRow"><div><b>🧊 Kühlschrank Lv <span id="kuehlTechLvl">0</span></b><br><span style="font-size:11px;color:#888;">Bringt +5% Offline Einnahmen pro Level • Max 30%</span><br><span style="font-size:11px;color:#888;" id="kuehlLockText">🔒 Erst ab Berlin offen</span></div><button class="upgradeBtn" id="kuehlTechBtn" onclick="kaufTech('kuehlTech')"><span id="kuehlTechKosten">20k €</span></button></div>
+</div></div>
+<div id="tab-quests" class="tabSeite"><h2>🎯 Quests</h2><p class="questTitel">📅 TAGESQUESTS - Jeden Tag neu, Reset um 0:00 Uhr</p><div id="questsTages"></div><p class="questTitel">📖 STORYQUESTS - Deine Reise, einmalig</p><div id="questsStory"></div></div>
+<div id="tab-shop" class="tabSeite"><h2>🛒 Shop - Nur Echtgeld</h2>
+<div id="shopGesperrt" style="display:none;background:#fff3b0;padding:10px;border-radius:12px;font-weight:700;">🔒 Shop erst nach Berlin (Stadt 2) freigeschaltet! Noch <span id="shopNoch">5m</span> € bis Berlin!</div>
+<div class="card">
+<div class="upRow"><div><b>📦 Kiste</b></div><button class="shopBtn" disabled>1,99 €</button></div>
+<div class="upRow"><div><b>👑 Große Kiste</b></div><button class="shopBtn" disabled>9,99 €</button></div>
+<div class="upRow"><div><b>🚫 Werbefrei Abo</b></div><button class="shopBtn" disabled>4,99 € / Monat</button></div>
+<div class="upRow"><div><b>🦄 Einhorn-Kostüm</b></div><button class="shopBtn" id="einhornKostuemBtn" disabled>7,99 €</button></div>
+</div>
+<p style="font-size:13px;">Münzen: <b><span id="muenzen">0</span> 🪙</b> | Einhorn-Kostüm: <b><span id="einhornKostuemStatus">Nicht gekauft</span></b></p>
+</div>
+<div id="tab-outfit" class="tabSeite"><h2>👔 Outfits - 1 Teil = 1 Outfit!</h2>
+<div id="outfitGesperrt" style="display:none;background:#fff3b0;padding:10px;border-radius:12px;font-weight:700;">🔒 Outfits erst ab Istanbul (Stadt 3) freigeschaltet! In Berlin gibt es noch keine Kisten!</div>
+<div class="card" style="text-align:center;"><b>📦 Kisten: <span id="kistenAnzahl">0</span> • 👑 Große Kisten: <span id="grosseKistenAnzahl">0</span></b><br><button class="kisteBtn" onclick="kisteOeffnen(false)">📦 Kiste öffnen (2 Outfits)</button><button class="kisteGrossBtn" onclick="kisteOeffnen(true)">👑 Große Kiste öffnen (3 Outfits!)</button><button style="background:#333!important;color:white!important;" onclick="werbungFuerOutfit()">📺 1x Werbung schauen = 1x Gewöhnliches Outfit!</button><p id="kistenErgebnis" style="font-size:13px;font-weight:700;color:#e67e22;"></p></div>
+<p style="font-size:13px;color:#888;">Deine Sammlung: <b><span id="outfitAnzahl">0</span>/50</b></p>
+<div id="outfitListe"></div>
+</div>
+<div id="tabBar">
+<button class="tabBtn aktiv" id="btn-spielen" onclick="zeigeTab('spielen')">🌯<br>Spielen</button>
+<button class="tabBtn gesperrt" id="btn-upgrades" onclick="zeigeTab('upgrades')">🔒<br>Upgrades</button>
+<button class="tabBtn gesperrt" id="btn-quests" onclick="zeigeTab('quests')">🔒<br>Quests</button>
+<button class="tabBtn gesperrt" id="btn-shop" onclick="zeigeTab('shop')">🔒<br>Shop</button>
+<button class="tabBtn gesperrt" id="btn-outfit" onclick="zeigeTab('outfit')">🔒<br>Outfit</button>
+</div>
+<script>
+function fmt(n){ if(n==null||isNaN(n)){ return "0"; } var neg=n<0; var v=Math.abs(n); var out=""; if(v>=1000000000000){ out=(v/1000000000000).toFixed(v>=10000000000000?0:1).replace(/\.0$/,"")+"t"; } else if(v>=1000000000){ out=(v/1000000000).toFixed(v>=10000000?0:1).replace(/\.0$/,"")+"b"; } else if(v>=1000000){ out=(v/1000000).toFixed(v>=10000000?0:1).replace(/\.0$/,"")+"m"; } else if(v>=1000){ out=(v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,"")+"k"; } else { out=Math.floor(v).toString(); } return (neg?"-":"")+out; }
+function fmtDezimal(n){ if(n==null||isNaN(n)){ return "0"; } var neg=n<0; var v=Math.abs(n); var out=""; if(v>=1000000000000){ out=(v/1000000000000).toFixed(1)+"t"; } else if(v>=1000000000){ out=(v/1000000000).toFixed(1)+"b"; } else if(v>=1000000){ out=(v/1000000).toFixed(1)+"m"; } else if(v>=100000){ out=(v/1000).toFixed(1)+"k"; } else { out=Math.floor(v).toString(); } return (neg?"-":"")+out; }
+function setText(id,txt){ var e=document.getElementById(id); if(e){ e.innerText=txt; } }
+function setHTML(id,html){ var e=document.getElementById(id); if(e){ e.innerHTML=html; } }
+function kannKaufenBtn(id,kann){ var b=document.getElementById(id); if(b){ b.disabled=!kann; } }
+var lastSave=Date.now();
+var questsDirty=true;
+var outfitsDirty=true;
+var lastKlicks=-1;
+var lastPrestige=0;
+var lastEinhorn="";
+var lastEinhornHat=false;
+var cooldownBis=0;
+var lastFrei=false;
+var lastShopFrei=false;
+var lastOutfitFrei=false;
+var questPopupWarteschlange=[];
+var questPopupOffen=false;
+var storyOffen=false;
+var storyPrestigeNachher=false;
+var TITEL=["Döner-Lehrling","Döner-Geselle","Grill-Meister","Soßen-König","Fleisch-Flüsterer","Döner-Boss","Stadt-Legende","Spieß-Krieger","Döner-Millionär","Istanbul-Eroberer","New York-Star","Einhorn-Jäger","Döner-Gott","Legende von Frankfurt","Meister der 5 Städte","Unaufhaltsam","Döner-Imperator","Weltmeister","Unsterblicher Grill","LEGENDÄRER DÖNERBESITZER"];
+var TITEL_STORY=["Ali: Früher hab ich nur Zwiebeln geschnitten und geheult. Du fängst an wie ich - aber du wirst weiter kommen, das spür ich!","Ali: Geselle? Schon? Du schneidest das Fleisch schon fast so gut wie ich. Fast!","Ali: Grill-Meister! Der Spieß dreht sich jetzt von alleine, wenn du ihn nur anschaust. Respekt!","Ali: Deine Soße... ich hab 10 Jahre für das Rezept gebraucht. Du hast es in einer Woche geknackt!","Ali: Das Fleisch flüstert dir zu, oder? Ich hör es auch. Es sagt: Noch mehr Knoblauch!","Ali: Jetzt bist du der Boss. Ich mach nur noch, was du sagst. Aber sag bitte nicht, ich soll abwaschen.","Ali: In Frankfurt kennt dich jetzt jeder. Die Oma von nebenan fragt schon nach deinem Autogramm!","Ali: Spieß-Krieger! Du hast schon 8 Spieße an einem Tag besiegt. Ich hab mal 2 geschafft und musste mich hinlegen.","Ali: Millionär! Weißt du noch, als wir mit 250 Euro angefangen haben? Jetzt kaufen wir den ganzen Spieß-Laden leer!","Ali: Istanbul! Meine Oma hat hier gegrillt. Sie wäre so stolz auf dich. Sie hat immer gesagt: Döner ist Liebe.","Ali: New York-Star! In New York gibt es ein Plakat von dir. Daneben steht: Bester Döner der Welt. Echt jetzt!","Ali: Einhorn-Jäger! Du hast das Einhorn gefunden. Pass auf - es ist schneller als du denkst. Und es glitzert!","Ali: Döner-Gott! Die Götter vom Grill-Olymp haben angerufen. Sie wollen dein Rezept. Sag nein!","Ali: Legende von Frankfurt! Hier wird jetzt eine Statue von dir gebaut. Neben dem Spieß. Aus Fleisch.","Ali: Meister der 5 Städte! 5 Städte, 5 Spieße, 1 Legende. Du! Ich schreib das in mein Kochbuch!","Ali: Unaufhaltsam! Nichts hält dich auf. Nicht mal wenn der Spieß leer ist - du machst einfach einen neuen!","Ali: Döner-Imperator! Dein Imperium ist größer als mein Traum damals. Ich wollte nur einen kleinen Laden...","Ali: Weltmeister! Du hast die ganze Welt mit Döner erobert. Die Welt isst jetzt Döner wegen dir!","Ali: Unsterblicher Grill! Dein Grill brennt ewig. Selbst wenn du schläfst, grillt er weiter. Wie machst du das?","Ali: LEGENDÄRER DÖNERBESITZER! Du hast es geschafft! Wirst DU der nächste LEGENDÄRE DÖNERBESITZER? Ja - DU bist es jetzt!"];
+function titelName(){ if(!S){ return TITEL[0]; } if(S.durchspiele<=0){ return TITEL[0]; } if(S.durchspiele<=20){ return TITEL[S.durchspiele-1]; } return "LEGENDÄRER DÖNERBESITZER +"+(S.durchspiele-20); }
+function titelStory(){ if(!S || S.durchspiele<=0){ return TITEL_STORY[0]; } if(S.durchspiele<=20){ return TITEL_STORY[S.durchspiele-1]; } return "Ali: Schon wieder durchgespielt? Du bist jetzt LEGENDÄRER DÖNERBESITZER +"+(S.durchspiele-20)+"! Es gibt einfach kein Halten mehr!"; }
+function titelMulti(){ if(!S){ return 1; } return 1 + S.durchspiele*0.02; }
+function streakMulti(){ if(!S){ return 1; } var capped=Math.min(S.streak,30); return 1 + capped*0.02; }
+function streakBonusProzent(){ if(!S){ return 0; } return Math.min(S.streak,30)*2; }
+function nachMitternachtSichtbar(){ if(!S || !S.startTag){ return true; } return new Date().toDateString()!=S.startTag; }
+function cooldownDauer(){ if(S && S.kasse && S.kasse.lvl>0){ return 100; } return 500; }
+function berlinOffen(){ return S && (S.durchspiele>=1 || stadtIndex()>=1); }
+/* TODO VOR RELEASE: Lange Geschichte wieder einfuegen (Kapitel 1-5 ausfuehrlich). Aktuell gekuerzt fuer die Entwicklung. */
+var STORY_LANG={
+Frankfurt:{kapitel:"Kapitel 1 • Frankfurt",titel:"Der letzte Döner von Oma Leyla",text:"Frankfurt. Ein kleiner Laden. Ein kaputter Grill. Und ein Mann, der fast aufgegeben hat. Das ist Ali. Auf dem Konto: 250 Euro. Im Kühlschrank: Ein halber Spieß. Oma Leyla sagte immer: Mach einen Döner mit Liebe. Dann kommen die Leute von alleine. Und dann kommst DU rein. Du hast Hunger, du hast 10 Euro. Ali macht dir den besten Döner, den er je gemacht hat. Ihr wisst beide: Das ist erst der Anfang. Wirst DU der nächste LEGENDÄRE DÖNERBESITZER?"},
+Berlin:{kapitel:"Kapitel 2 • Berlin",titel:"Die Nacht, in der alles begann",text:"Berlin schläft nie. Alis Cousin hat ihn ausgelacht. Ihr kommt um 3 Uhr nachts an. Die Straße ist voll. Überall Neon, überall Hunger. Wer hier besteht, besteht überall. Unter der Kasse findet ihr einen Zettel von Oma: Frag nicht nach dem Rezept. Frag nach dem Spieß. Jemand beobachtet euch. Die Koordinate zeigt nach Osten."},
+Istanbul:{kapitel:"Kapitel 3 • Istanbul",titel:"Das Geheimnis der Oma",text:"Istanbul riecht nach Gewürzen und Meer. Hier wurde Döner erfunden. Hier hat Oma Leyla gegrillt. Im Basar trefft ihr einen alten Mann. Er kennt Oma. Er gibt euch ein Rezept-Fragment: Das Fleisch ist nicht das Geheimnis. Das Geheimnis ist, WER das Fleisch gibt. Teil 1 war in Berlin. Teil 2 ist hier. Teil 3 wartet in einer Stadt, wo alles größer ist."},
+New_York:{kapitel:"Kapitel 4 • New York",titel:"Der Dieb im Anzug",text:"New York ist laut, riesig und gnadenlos. Über eurem Laden hängt ein Plakat mit DEINEM Gesicht. BESTER DÖNER DER WELT. Ein Mann im Anzug will das Rezept kaufen. Ali sagt Nein. In der Nacht wird eingebrochen. Ein Fragment fehlt. Aber Oma schrieb: Das Echte kann man nicht stehlen. Das Rezept sind WIR. Ihr macht einen Döner nur aus Erinnerung. Er schmeckt noch besser."},
+Planet:{kapitel:"Kapitel 5 • Einhorn-Planet",titel:"Das letzte Fragment",text:"Ihr steht auf einem Planeten, der nicht existieren dürfte. Alles glitzert. Der Himmel ist pink. Daneben steht SIE. Ein Einhorn. Echt. Ali fällt auf die Knie. Oma? Das Einhorn gibt euch den letzten Zettel. Das Rezept war nie ein Rezept. Das Rezept war eure Reise. Der beste Döner ist der, den man mit jemandem teilt, den man lieb hat. Wirst DU der nächste LEGENDÄRE DÖNERBESITZER? Ja. DU bist es jetzt."}
+};
+function zeigeStoryStadt(stadtName){
+var dat=STORY_LANG[stadtName]; if(!dat){ return; }
+setText("storyKapitel",dat.kapitel); setText("storyTitelGross",dat.titel); setText("storyLangText",dat.text);
+var lt=document.getElementById("storyLangText"); if(lt){ lt.scrollTop=0; }
+var ov=document.getElementById("storyOverlay"); if(ov){ ov.style.display="flex"; }
+document.documentElement.style.overflow="hidden"; document.body.style.overflow="hidden";
+storyOffen=true;
+if(navigator.vibrate){ navigator.vibrate([60,40,60]); }
+}
+function storyWeiter(){
+var ov=document.getElementById("storyOverlay"); if(ov){ ov.style.display="none"; }
+document.documentElement.style.overflow=""; document.body.style.overflow="";
+storyOffen=false;
+if(storyPrestigeNachher){ storyPrestigeNachher=false; setTimeout(function(){ alert("ALLE STÄDTE GESCHAFFT! PRESTIGE! Neuer Titel! Alles +30% teurer, +20% Einnahmen! Belohnung: 1x Große Kiste (3 Outfits)!"); machePrestige(); },300); }
+}
+function allesFreigeschaltet(){ return S && (S.durchspiele>=1 || S.klicks >= 25); }
+function shopFreigeschaltet(){ return S && (S.durchspiele>=1 || stadtIndex()>=1); }
+function outfitFreigeschaltet(){ return S && (S.durchspiele>=1 || stadtIndex()>=2); }
+function darfTab(name){ if(name=="spielen"){ return true; } if(name=="shop"){ return allesFreigeschaltet() && shopFreigeschaltet(); } if(name=="outfit"){ return allesFreigeschaltet() && outfitFreigeschaltet(); } return allesFreigeschaltet(); }
+function zeigeTab(name){
+if(name=="shop" && !shopFreigeschaltet()){ alert("Shop erst nach Berlin freigeschaltet! Noch "+fmt(Math.max(0,5000000-Math.floor(S.gesamt)))+" € bis Berlin!"); return; }
+if(name=="outfit" && !outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul (Stadt 3) freigeschaltet! In Berlin gibt es noch keine Kisten!"); return; }
+if(!darfTab(name)){ alert("Noch gesperrt! Verkaufe erst 25 Döner! Noch " + Math.max(0,25-S.klicks) + " fehlen."); return; }
+var a=document.querySelectorAll(".tabSeite"); for(var i=0;i<a.length;i++){ a[i].classList.remove("aktiv"); }
+var b=document.querySelectorAll(".tabBtn"); for(var i2=0;i2<b.length;i2++){ b[i2].classList.remove("aktiv"); }
+var el=document.getElementById("tab-"+name); if(el){ el.classList.add("aktiv"); }
+var btn=document.getElementById("btn-"+name); if(btn){ btn.classList.add("aktiv"); }
+}
+function zeigeUnlock(titel,text,emoji,ausQueue){ if(questPopupOffen && !ausQueue){ questPopupWarteschlange.push({titel:titel,text:text,emoji:emoji}); return; } setText("unlockTitel",titel); setText("unlockText",text); setText("unlockEmoji",emoji||"💥 🔓"); var ov=document.getElementById("unlockOverlay"); if(ov){ ov.style.display="flex"; } document.documentElement.style.overflow="hidden"; document.body.style.overflow="hidden"; questPopupOffen=true; var emojis=["🎉","🌯","⭐","🎊","💰","🔥"]; for(var i=0;i<14;i++){ var s=document.createElement("div"); s.className="konfetti"; s.innerText=emojis[i%emojis.length]; s.style.left=(10+Math.random()*80)+"%"; s.style.top="10%"; s.style.animationDelay=(Math.random()*0.4)+"s"; document.getElementById("unlockOverlay").appendChild(s); setTimeout((function(el){ return function(){ if(el.parentNode){ el.parentNode.removeChild(el); } }; })(s),1800); } if(navigator.vibrate){ navigator.vibrate([60,40,60]); } }
+function unlockWeg(e){ if(e){ e.stopPropagation(); } var ov=document.getElementById("unlockOverlay"); if(ov){ ov.style.display="none"; } document.documentElement.style.overflow=""; document.body.style.overflow=""; questPopupOffen=false; if(questPopupWarteschlange.length>0){ var naechste=questPopupWarteschlange.shift(); setTimeout(function(){ zeigeUnlock(naechste.titel,naechste.text,naechste.emoji,true); },250); } }
+function zeigeQuestPopup(q,istTages){ questPopupWarteschlange.push({titel:istTages?"🎉 TAGESQUEST GESCHAFFT!":"🏆 STORYQUEST GESCHAFFT!",text:q.t+" ✅\nBelohnung: +"+fmt(q.belohnung)+" €",emoji:istTages?"📅 🎉":"📖 🏆"}); if(!questPopupOffen){ var n=questPopupWarteschlange.shift(); setTimeout(function(){ zeigeUnlock(n.titel,n.text,n.emoji); },200); } }
+function zeigeAli25(){ if(!S || S.ali25Gesehen){ return; } S.ali25Gesehen=true; speichern(); zeigeUnlock("ALI SAGT:","Hey Chef! Mein Dönermesser ist nicht scharf genug. Wir haben aber genug Geld um paar Upgrades zu tätigen!","🧑‍🍳 💰"); }
+function updateTabs(){
+if(!S){ return; }
+var frei=allesFreigeschaltet();
+var shopFrei=frei && shopFreigeschaltet();
+var outfitFrei=frei && outfitFreigeschaltet();
+if(frei && !lastFrei && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); var btns=["btn-upgrades","btn-quests"]; for(var i=0;i<btns.length;i++){ var b=document.getElementById(btns[i]); if(b){ b.classList.add("frischFrei"); setTimeout((function(bb){ return function(){ bb.classList.remove("frischFrei"); }; })(b),2000); } } },150); }
+if(shopFrei && !lastShopFrei && S.durchspiele<1 && S.klicks>=25 && stadtIndex()>=1 && S.gesamt>0){ setTimeout(function(){ zeigeUnlock("SHOP FREI!","Berlin erreicht! Jetzt kannst du im Shop einkaufen!","🛒 💥"); var b2=document.getElementById("btn-shop"); if(b2){ b2.classList.add("frischFrei"); setTimeout(function(){ b2.classList.remove("frischFrei"); },2000); } },150); }
+if(outfitFrei && !lastOutfitFrei && S.durchspiele<1 && S.klicks>=25 && stadtIndex()>=2){ setTimeout(function(){ zeigeUnlock("OUTFITS FREI!","Istanbul erreicht! Deine erste Kiste wartet!","👔 💥"); var b3=document.getElementById("btn-outfit"); if(b3){ b3.classList.add("frischFrei"); setTimeout(function(){ b3.classList.remove("frischFrei"); },2000); } },150); }
+lastFrei=frei; lastShopFrei=shopFrei; lastOutfitFrei=outfitFrei;
+if(S.klicks==lastKlicks && S.prestige==lastPrestige && frei==lastFrei){ return; }
+lastKlicks=S.klicks; lastPrestige=S.prestige;
+setHTML("btn-upgrades",frei?"⬆️<br>Upgrades":"🔒<br>Upgrades");
+setHTML("btn-quests",frei?"🎯<br>Quests":"🔒<br>Quests");
+setHTML("btn-shop",shopFrei?"🛒<br>Shop":"🔒<br>Shop");
+setHTML("btn-outfit",outfitFrei?"👔<br>Outfit":"🔒<br>Outfit");
+var zb=document.getElementById("zielBox"); if(zb){ zb.style.display=frei?"block":"none"; }
+var sh=document.getElementById("startHinweis"); if(sh){ sh.style.display=frei?"none":"block"; }
+var qf=document.getElementById("questFloat"); if(qf){ qf.style.display=frei?"block":"none"; }
+setText("startNoch",Math.max(0,25-S.klicks));
+var sg=document.getElementById("shopGesperrt"); if(sg){ sg.style.display=shopFrei?"none":"block"; }
+var og=document.getElementById("outfitGesperrt"); if(og){ og.style.display=outfitFrei?"none":"block"; }
+setText("shopNoch",fmt(Math.max(0,5000000-Math.floor(S.gesamt)))+" €");
+}
+function toggleQuestFloat(){ var d=document.getElementById("questFloatDetail"); if(!d){ return; } d.style.display=d.style.display=="block"?"none":"block"; }
+var STAEDTE=[{name:"Frankfurt",bis:0,belohnung:0},{name:"Berlin",bis:5000000,belohnung:5000},{name:"Istanbul",bis:9000000,belohnung:0},{name:"New York",bis:16000000,belohnung:0},{name:"Einhorn-Planet",bis:30000000,belohnung:40000}];
+var MAX_LVL=[10,25,50,100,250];
+function maxUpgradeLvl(){ return MAX_LVL[stadtIndex()]; }
+function maxLvlFuerStadt(){ if(!S){ return 0; } var m=0; if(S.grill){ m=Math.max(m,S.grill.lvl||0); } if(S.getraenk){ m=Math.max(m,S.getraenk.lvl||0); } if(S.pommes){ m=Math.max(m,S.pommes.lvl||0); } if(S.lahmacun){ m=Math.max(m,S.lahmacun.lvl||0); } if(S.burger){ m=Math.max(m,S.burger.lvl||0); } if(S.tech){ m=Math.max(m,S.tech.kuehlTech||0); } return m; }
+function stadtIndex(){ if(!S){ return 0; } var i=0; for(var k=0;k<STAEDTE.length;k++){ if(S.gesamt>=STAEDTE[k].bis){ i=k; } } if(i>0 && maxLvlFuerStadt()<5){ i=Math.min(i, S.letzteStadt||0); } return i; }
+var OUTFITS=[
+{id:"schuerze",name:"Weisse Schürze",sel:"gew",bonus:0.10,speed:0,emoji:"👨‍🍳",besch:"+10% Gewinn"},
+{id:"kappe",name:"Döner-Kappe",sel:"gew",bonus:0.10,speed:0.05,emoji:"🧢",besch:"+10% / 5% schneller"},
+{id:"tshirt",name:"Döner T-Shirt",sel:"gew",bonus:0.08,speed:0.02,emoji:"👕",besch:"+8% Gewinn"},
+{id:"schuhe",name:"Grill-Schuhe",sel:"gew",bonus:0.07,speed:0.03,emoji:"👟",besch:"+7% Gewinn"},
+{id:"bandana",name:"Bandana",sel:"gew",bonus:0.09,speed:0.02,emoji:"🎽",besch:"+9% Gewinn"},
+{id:"haube",name:"Haar-Haube",sel:"gew",bonus:0.06,speed:0.02,emoji:"🧑‍🍳",besch:"+6% Gewinn"},
+{id:"schuessel",name:"Soßen-Schürze",sel:"gew",bonus:0.11,speed:0,emoji:"🥣",besch:"+11% Gewinn"},
+{id:"handschuh1",name:"Stoff-Handschuh",sel:"gew",bonus:0.07,speed:0.04,emoji:"🧤",besch:"+7% / 4% schneller"},
+{id:"brille",name:"Grill-Brille",sel:"gew",bonus:0.05,speed:0.05,emoji:"😎",besch:"+5% / 5% schneller"},
+{id:"uhr",name:"Küchen-Uhr",sel:"gew",bonus:0.08,speed:0.03,emoji:"⌚",besch:"+8% Gewinn"},
+{id:"latz",name:"Latzhose",sel:"gew",bonus:0.09,speed:0.01,emoji:"👖",besch:"+9% Gewinn"},
+{id:"tasche",name:"Geld-Tasche",sel:"gew",bonus:0.10,speed:0,emoji:"👝",besch:"+10% Gewinn"},
+{id:"pin",name:"Döner-Pin",sel:"gew",bonus:0.06,speed:0.02,emoji:"📍",besch:"+6% Gewinn"},
+{id:"schal",name:"Küchen-Schal",sel:"gew",bonus:0.07,speed:0.02,emoji:"🧣",besch:"+7% Gewinn"},
+{id:"mütze1",name:"Basecap Classic",sel:"gew",bonus:0.08,speed:0.03,emoji:"🧢",besch:"+8% Gewinn"},
+{id:"muetze",name:"Koch-Mütze",sel:"selten",bonus:0.25,speed:0.10,emoji:"👨‍🍳",besch:"+25% / 10% schneller"},
+{id:"handschuh",name:"Profi-Handschuh",sel:"selten",bonus:0.30,speed:0.15,emoji:"🧤",besch:"+30% / 15% schneller"},
+{id:"messer1",name:"Scharfes Messer",sel:"selten",bonus:0.28,speed:0.12,emoji:"🔪",besch:"+28% Gewinn"},
+{id:"grillzange",name:"Goldene Grillzange",sel:"selten",bonus:0.22,speed:0.10,emoji:"🥢",besch:"+22% Gewinn"},
+{id:"jacke1",name:"Streetwear Jacke",sel:"selten",bonus:0.26,speed:0.08,emoji:"🧥",besch:"+26% Gewinn"},
+{id:"hut",name:"Cowboy-Hut",sel:"selten",bonus:0.20,speed:0.10,emoji:"🤠",besch:"+20% Gewinn"},
+{id:"sonnenbrille",name:"Sonnenbrille Pro",sel:"selten",bonus:0.18,speed:0.12,emoji:"🕶️",besch:"+18% Gewinn"},
+{id:"kette1",name:"Silber-Kette",sel:"selten",bonus:0.24,speed:0.08,emoji:"📿",besch:"+24% Gewinn"},
+{id:"ring",name:"Grill-Ring",sel:"selten",bonus:0.20,speed:0.10,emoji:"💍",besch:"+20% Gewinn"},
+{id:"schuhe2",name:"Sneaker Pro",sel:"selten",bonus:0.22,speed:0.12,emoji:"👟",besch:"+22% Gewinn"},
+{id:"rucksack",name:"Liefer-Rucksack",sel:"selten",bonus:0.27,speed:0.05,emoji:"🎒",besch:"+27% Gewinn"},
+{id:"helm",name:"Fahrrad-Helm",sel:"selten",bonus:0.15,speed:0.15,emoji:"🪖",besch:"+15% / 15% schneller"},
+{id:"handschuhe2",name:"Leder-Handschuhe",sel:"selten",bonus:0.29,speed:0.10,emoji:"🧤",besch:"+29% Gewinn"},
+{id:"uhr2",name:"Smartwatch",sel:"selten",bonus:0.23,speed:0.09,emoji:"⌚",besch:"+23% Gewinn"},
+{id:"kappen2",name:"Snapback",sel:"selten",bonus:0.21,speed:0.11,emoji:"🧢",besch:"+21% Gewinn"},
+{id:"goldkette",name:"Goldkette",sel:"legend",bonus:0.75,speed:0.20,emoji:"📿",besch:"+75% / 20% schneller"},
+{id:"chefJacke",name:"Chef-Jacke",sel:"legend",bonus:1.0,speed:0.25,emoji:"🧥",besch:"+100% / 25% schneller"},
+{id:"diamantSchuerze",name:"Diamant-Schürze",sel:"legend",bonus:0.90,speed:0.20,emoji:"✨",besch:"+90% Gewinn"},
+{id:"goldMesser",name:"Gold-Messer",sel:"legend",bonus:0.85,speed:0.22,emoji:"🔪",besch:"+85% Gewinn"},
+{id:"krone",name:"Döner-Krone",sel:"legend",bonus:1.1,speed:0.15,emoji:"👑",besch:"+110% Gewinn"},
+{id:"goldUhr",name:"Gold-Uhr",sel:"legend",bonus:0.80,speed:0.25,emoji:"⌚",besch:"+80% Gewinn"},
+{id:"luxusJacke",name:"Luxus-Jacke",sel:"legend",bonus:0.95,speed:0.20,emoji:"🧥",besch:"+95% Gewinn"},
+{id:"feuerHandschuh",name:"Feuer-Handschuh",sel:"legend",bonus:0.88,speed:0.28,emoji:"🔥",besch:"+88% Gewinn"},
+{id:"royalKappe",name:"Royal-Kappe",sel:"legend",bonus:0.78,speed:0.18,emoji:"🧢",besch:"+78% Gewinn"},
+{id:"platinKette",name:"Platin-Kette",sel:"legend",bonus:1.05,speed:0.20,emoji:"📿",besch:"+105% Gewinn"},
+{id:"chefHut",name:"Chef-Hut Gold",sel:"legend",bonus:0.92,speed:0.22,emoji:"🎩",besch:"+92% Gewinn"},
+{id:"turboGrill",name:"Turbo-Grill Anzug",sel:"legend",bonus:1.15,speed:0.30,emoji:"⚡",besch:"+115% / 30% schneller"},
+{id:"gottJacke",name:"Göttliche Jacke",sel:"gott",bonus:2.0,speed:0.50,emoji:"👑",besch:"+200% / 50% schneller"},
+{id:"diamantMesser",name:"Diamant-Messer",sel:"gott",bonus:3.0,speed:0.75,emoji:"💎",besch:"+300% / 75% schneller"},
+{id:"einhornKostuem",name:"Einhorn-Kostüm",sel:"gott",bonus:2.5,speed:0.60,emoji:"🦄",besch:"+250% / 60% schneller"},
+{id:"phoenixUmhang",name:"Phönix-Umhang",sel:"gott",bonus:2.2,speed:0.55,emoji:"🔥",besch:"+220% Gewinn"},
+{id:"galaxieAnzug",name:"Galaxie-Anzug",sel:"gott",bonus:2.8,speed:0.65,emoji:"🌌",besch:"+280% Gewinn"},
+{id:"zeitAnzug",name:"Zeit-Anzug",sel:"gott",bonus:2.4,speed:0.70,emoji:"⏳",besch:"+240% Gewinn"},
+{id:"gottKrone",name:"Götter-Krone",sel:"gott",bonus:3.2,speed:0.60,emoji:"👑",besch:"+320% Gewinn"},
+{id:"regenbogenUmhang",name:"Regenbogen-Umhang",sel:"gott",bonus:2.6,speed:0.68,emoji:"🌈",besch:"+260% Gewinn"}
+];
+function kostenMulti(){ return Math.pow(1.3, S.prestige); }
+function techBasis(t){ if(t=="kasseTech"){ return 750000; } if(t=="kuehlTech"){ return 20000; } return 1000000; }
+function techKosten(t){ return Math.floor(techBasis(t)*Math.pow(1.5,S.tech[t])*kostenMulti()); }
+function standMulti(){ return Math.pow(2, S.staende-1); }
+function einhornKostuemMulti(){ if(S.einhornKostuemGekauft && S.einhornKostuemAn){ return 2; } return 1; }
+function outfitLevel(id){ if(!S.outfitLevels){ S.outfitLevels={}; } return S.outfitLevels[id]||1; }
+function outfitFortschritt(id){ if(!S.outfitFortschritt){ S.outfitFortschritt={}; } return S.outfitFortschritt[id]||0; }
+function brauchtFuerLevel(lvl){ if(lvl==1){ return 1; } if(lvl==2){ return 2; } if(lvl==3){ return 4; } if(lvl==4){ return 8; } return 999; }
+function outfitEffektivBonus(o){ var lvl=outfitLevel(o.id); return o.bonus*(1+(lvl-1)*0.25); }
+function outfitEffektivSpeed(o){ var lvl=outfitLevel(o.id); return o.speed*(1+(lvl-1)*0.25); }
+function sammlungBonus(){ return S.outfits.length*0.01; }
+function setBonus(){ var gew=0,sel=0,leg=0,gott=0; for(var i=0;i<OUTFITS.length;i++){ var o=OUTFITS[i]; var hat=false; for(var j=0;j<S.outfits.length;j++){ if(S.outfits[j]==o.id){ hat=true; } } if(!hat){ continue; } if(o.sel=="gew"){ gew++; } if(o.sel=="selten"){ sel++; } if(o.sel=="legend"){ leg++; } if(o.sel=="gott"){ gott++; } } var b=0; if(gew>=15){ b+=0.10; } if(sel>=15){ b+=0.20; } if(leg>=12){ b+=0.40; } if(gott>=8){ b+=0.80; } return b; }
+function outfitGesamtMulti(){ if(!S){ return 1; } return 1 + sammlungBonus() + setBonus() + (S.outfitAktiv?outfitEffektivBonus(getOutfitById(S.outfitAktiv)):0); }
+function getOutfitById(id){ for(var i=0;i<OUTFITS.length;i++){ if(OUTFITS[i].id==id){ return OUTFITS[i]; } } return null; }
+function speisekarteBasis(w){ if(w=="getraenk"){ return 2000; } if(w=="pommes"){ return 4286; } if(w=="lahmacun"){ return 8571; } if(w=="burger"){ return 17143; } return 0; }
+function speisekarteNaechsteKosten(w,lvlNachKauf){ if(lvlNachKauf<=0){ return speisekarteBasis(w); } return Math.floor((speisekarteBasis(w)/2)*(1+0.5*lvlNachKauf)); }
+function istSpeisekarte(w){ return w=="getraenk"||w=="pommes"||w=="lahmacun"||w=="burger"; }
+function neueTagesQuests(){ var heute=new Date().toDateString(); return [{t:"Stelle 75 Döner manuell her",ziel:75,fort:0,belohnung:1000,fertig:false,typ:"tagesKlicks",datum:heute},{t:"Schau 1x Werbung",ziel:1,fort:0,belohnung:750,fertig:false,typ:"tagesWerbung",datum:heute},{t:"Verdiene 25k € heute",ziel:25000,fort:0,belohnung:2500,fertig:false,typ:"tagesGeld",datum:heute},{t:"Schau 3x Werbung",ziel:3,fort:0,belohnung:5000,fertig:false,typ:"tagesWerbung",datum:heute},{t:"Schau 5x Werbung",ziel:5,fort:0,belohnung:5000,fertig:false,typ:"tagesWerbung",datum:heute}]; }
+function neueStoryQuests(){ return [{t:"Verkaufe 25 Döner - Werde Profi!",ziel:25,fort:0,belohnung:1000,fertig:false,typ:"klicks"},{t:"Dönermesser auf lvl 10",ziel:10,fort:0,belohnung:2000,fertig:false,typ:"grill"},{t:"Schalte Der Gerät frei - Kaufe es!",ziel:1,fort:0,belohnung:625,fertig:false,typ:"kasseFrei"},{t:"Schalte Getränke frei - Kaufe sie!",ziel:1,fort:0,belohnung:1000,fertig:false,typ:"getraenkFrei"},{t:"Kaufe deinen 2. Stand - Verdopple alles!",ziel:2,fort:1,belohnung:2000,fertig:false,typ:"staende"},{t:"Erreiche Berlin - 5m €!",ziel:5000000,fort:0,belohnung:1000,fertig:false,typ:"gesamtBerlin"},{t:"Schalte den Einhorn-Döner frei",ziel:1,fort:0,belohnung:2000,fertig:false,typ:"einhorn"},{t:"Erreiche Istanbul - 9m €!",ziel:9000000,fort:0,belohnung:2000,fertig:false,typ:"gesamtIstanbul"},{t:"Erreiche New York - 16m €!",ziel:16000000,fort:0,belohnung:3000,fertig:false,typ:"gesamtNY"},{t:"Mache 1x Prestige - Alle Städte fertig!",ziel:1,fort:0,belohnung:2000,fertig:false,typ:"prestige"}]; }
+function zufallsOutfit(gross){ var pool=[]; for(var i=0;i<OUTFITS.length;i++){ var o=OUTFITS[i]; if(gross){ if(o.sel=="legend" || o.sel=="gott"){ pool.push(o); } } else { if(o.sel=="gew" || o.sel=="selten"){ pool.push(o); } if(o.sel=="legend" && Math.random()<0.15){ pool.push(o); } } } if(pool.length==0){ pool=OUTFITS; } return pool[Math.floor(Math.random()*pool.length)]; }
+function zufallsLegend(){ var pool=[]; for(var i=0;i<OUTFITS.length;i++){ if(OUTFITS[i].sel=="legend"){ pool.push(OUTFITS[i]); } } return pool[Math.floor(Math.random()*pool.length)]; }
+function zufallsGott(){ var pool=[]; for(var i=0;i<OUTFITS.length;i++){ if(OUTFITS[i].sel=="gott"){ pool.push(OUTFITS[i]); } } return pool[Math.floor(Math.random()*pool.length)]; }
+function zufallsGew(){ var pool=[]; for(var i=0;i<OUTFITS.length;i++){ if(OUTFITS[i].sel=="gew"){ pool.push(OUTFITS[i]); } } return pool[Math.floor(Math.random()*pool.length)]; }
+function gibOutfit(o){ if(!S.outfitLevels){ S.outfitLevels={}; } if(!S.outfitFortschritt){ S.outfitFortschritt={}; } var hat=false; for(var j=0;j<S.outfits.length;j++){ if(S.outfits[j]==o.id){ hat=true; } } if(!hat){ S.outfits.push(o.id); S.outfitLevels[o.id]=1; S.outfitFortschritt[o.id]=0; return o.emoji+" "+o.name+" NEU! Lv 1"; } var lvl=S.outfitLevels[o.id]||1; if(lvl>=5){ S.muenzen+=500; return o.emoji+" "+o.name+" schon Lv 5 MAX! +500 Münzen"; } var braucht=brauchtFuerLevel(lvl); var fort=(S.outfitFortschritt[o.id]||0)+1; S.outfitFortschritt[o.id]=fort; if(fort>=braucht){ S.outfitLevels[o.id]=lvl+1; S.outfitFortschritt[o.id]=0; return o.emoji+" "+o.name+" DOPPELT! LEVEL-UP auf Lv "+(lvl+1)+"!"; } return o.emoji+" "+o.name+" DOPPELT! Fortschritt "+fort+"/"+braucht+" für Lv "+(lvl+1); }
+function kisteOeffnen(gross){ if(!outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul freigeschaltet!"); return; } if(gross){ if(S.grosseKisten<=0){ alert("Keine Große Kiste! Erst bei Prestige oder im Shop für 9,99 €!"); return; } S.grosseKisten--; var texte=[]; texte.push(gibOutfit(zufallsLegend())); texte.push(gibOutfit(zufallsLegend())); if(Math.random()<0.20){ texte.push(gibOutfit(zufallsGott())+" (20% Göttlich - Glück gehabt!)"); } else { texte.push(gibOutfit(zufallsLegend())+" (3. Outfit)"); } setText("kistenErgebnis","🎉 GROßE KISTE: "+texte.join(" | ")); aliSagen("Große Kiste! "+texte.join(" + ")); } else { if(S.kisten<=0){ alert("Keine Kiste! Erreiche erst eine neue Stadt ab Istanbul oder hol dir eine im Shop für 1,99 €!"); return; } S.kisten--; var texte2=[]; for(var k=0;k<2;k++){ var o=zufallsOutfit(false); texte2.push(gibOutfit(o)); } setText("kistenErgebnis","🎉 "+texte2.join(" | ")); aliSagen("Kiste geöffnet! "+texte2.join(" + ")); } outfitsDirty=true; speichern(); renderOutfits(); }
+function werbungFuerOutfit(){ if(!outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul!"); return; } if(S.werbefrei){ var heute=new Date().toDateString(); if(S.letzterOutfitGratisTag==heute){ alert("Werbefrei: Heute schon 1x Gratis-Outfit geholt! Morgen wieder!"); return; } S.letzterOutfitGratisTag=heute; var o=zufallsGew(); var txt=gibOutfit(o); setText("kistenErgebnis","🎉 Werbefrei Gratis-Outfit (1x pro Tag)! "+txt); outfitsDirty=true; speichern(); renderOutfits(); return; } if(confirm("1x Werbung schauen für 1x Gewöhnliches Outfit?")){ S.werbungGeschaut++; var o2=zufallsGew(); var txt2=gibOutfit(o2); setText("kistenErgebnis","🎉 Werbung geschaut! "+txt2); aliSagen("Werbung = Outfit! "+txt2); questsDirty=true; outfitsDirty=true; speichern(); renderOutfits(); } }
+var S = JSON.parse(localStorage.getItem("doenerV44")||"null") || {geld:0,gesamt:0,prestige:0,durchspiele:0,streak:0,startTag:new Date().toDateString(),letzterLoginTag:new Date().toDateString(),klicks:0,ali25Gesehen:false,staende:1,werbungGeschaut:0,werbungGeldBis:0,letzterOutfitGratisTag:"",letzterRang:0,letzteStadt:0,letzterTag:new Date().toDateString(),tagesAnzahl:0,runde:1,muenzen:0,boosterBis:0,outfits:[],outfitLevels:{},outfitFortschritt:{},outfitAktiv:null,einhorn:false,einhornBis:0,kisten:0,grosseKisten:0,letzterKistenTag:"",einhornKostuemGekauft:false,einhornKostuemAn:false,werbefrei:false,introGesehen:false,frankfurtStoryGesehen:false,grill:{lvl:0,kosten:150},kasse:{lvl:0,kosten:35000},getraenk:{lvl:0,kosten:2000},pommes:{lvl:0,kosten:4286},lahmacun:{lvl:0,kosten:8571},burger:{lvl:0,kosten:17143},tech:{kasseTech:0,kuehlTech:0},sound:true,vib:false,bonusBis:0,zeit:Date.now(),tagesQuests:null,tagesGeldHeute:0,tagesGrillHeute:0,storyQuests:null,tagesStartKlicks:0};
+delete S.automatisierung;
+if(!S.runde){ S.runde=1; }
+if(S.durchspiele==null){ S.durchspiele=S.prestige; }
+if(S.streak==null){ S.streak=0; }
+if(!S.startTag){ S.startTag=S.letzterLoginTag||new Date().toDateString(); }
+if(S.vib==null){ S.vib=false; }
+if(S.ali25Gesehen==null){ S.ali25Gesehen=false; }
+if(!S.tech){ S.tech={kasseTech:0,kuehlTech:0}; }
+if(S.tech.kuehlTech==null){ S.tech.kuehlTech=0; }
+delete S.tech.grillTech;
+if(S.werbungGeldBis==null){ S.werbungGeldBis=0; }
+if(!S.outfitLevels){ S.outfitLevels={}; }
+if(!S.outfitFortschritt){ S.outfitFortschritt={}; }
+if(!S.letzterLoginTag){ S.letzterLoginTag=new Date().toDateString(); }
+if(S.letzterKistenTag==null){ S.letzterKistenTag=""; }
+var heuteLogin=new Date().toDateString(); var gestern=new Date(); gestern.setDate(gestern.getDate()-1); var gesternStr=gestern.toDateString();
+if(S.letzterLoginTag!=heuteLogin){ if(S.letzterLoginTag==gesternStr){ S.streak++; } else { S.streak=0; } S.letzterLoginTag=heuteLogin; }
+if(!S.tagesAnzahl){ S.tagesAnzahl=0; }
+if(!S.letzterTag){ S.letzterTag=new Date().toDateString(); }
+if(S.kisten==null){ S.kisten=0; }
+if(S.grosseKisten==null){ S.grosseKisten=0; }
+if(S.einhornKostuemGekauft==null){ S.einhornKostuemGekauft=false; }
+if(S.einhornKostuemAn==null){ S.einhornKostuemAn=false; }
+if(S.werbefrei==null){ S.werbefrei=false; }
+if(S.frankfurtStoryGesehen==null){ S.frankfurtStoryGesehen=false; }
+if(!S.pommes){ S.pommes={lvl:0,kosten:4286}; }
+if(!S.lahmacun){ S.lahmacun={lvl:0,kosten:8571}; }
+if(!S.burger){ S.burger={lvl:0,kosten:17143}; }
+if(!S.getraenk){ S.getraenk={lvl:0,kosten:2000}; }
+if(S.getraenk){ S.getraenk.kosten=speisekarteNaechsteKosten("getraenk",S.getraenk.lvl); }
+if(S.pommes){ S.pommes.kosten=speisekarteNaechsteKosten("pommes",S.pommes.lvl); }
+if(S.lahmacun){ S.lahmacun.kosten=speisekarteNaechsteKosten("lahmacun",S.lahmacun.lvl); }
+if(S.burger){ S.burger.kosten=speisekarteNaechsteKosten("burger",S.burger.lvl); }
+if(!S.storyQuests){ S.storyQuests=neueStoryQuests(); }
+if(S.storyQuests){ S.storyQuests=S.storyQuests.filter(function(q){ return q.typ!="autoFrei"; }); for(var sqm=0;sqm<S.storyQuests.length;sqm++){ if(S.storyQuests[sqm].typ=="klicks"){ S.storyQuests[sqm].belohnung=1000; } if(S.storyQuests[sqm].typ=="grill"){ S.storyQuests[sqm].t="Dönermesser auf lvl 10"; S.storyQuests[sqm].belohnung=2000; } if(S.storyQuests[sqm].typ=="getraenkFrei"){ S.storyQuests[sqm].belohnung=1000; } if(S.storyQuests[sqm].typ=="gesamtBerlin"){ S.storyQuests[sqm].t="Erreiche Berlin - 5m €!"; S.storyQuests[sqm].ziel=5000000; S.storyQuests[sqm].belohnung=1000; } if(S.storyQuests[sqm].typ=="gesamtIstanbul"){ S.storyQuests[sqm].t="Erreiche Istanbul - 9m €!"; S.storyQuests[sqm].ziel=9000000; S.storyQuests[sqm].belohnung=2000; } if(S.storyQuests[sqm].typ=="gesamtNY"){ S.storyQuests[sqm].t="Erreiche New York - 16m €!"; S.storyQuests[sqm].ziel=16000000; S.storyQuests[sqm].belohnung=3000; } if(S.storyQuests[sqm].typ=="einhorn"){ S.storyQuests[sqm].belohnung=2000; } if(S.storyQuests[sqm].typ=="prestige"){ S.storyQuests[sqm].belohnung=2000; } } var grillIdx=-1; for(var gi=0;gi<S.storyQuests.length;gi++){ if(S.storyQuests[gi].typ=="grill"){ grillIdx=gi; break; } } if(grillIdx>1){ var grillQ=S.storyQuests.splice(grillIdx,1)[0]; S.storyQuests.splice(1,0,grillQ); } }
+if(!S.tagesQuests || S.tagesQuests[0].datum!=new Date().toDateString()){ S.tagesQuests=neueTagesQuests(); S.tagesGeldHeute=0; S.tagesGrillHeute=0; S.tagesStartKlicks=S.klicks; }
+if(S.tagesStartKlicks==null){ S.tagesStartKlicks=S.klicks; }
+var sa=document.getElementById("soundAn"); if(sa){ sa.checked=S.sound; }
+var va=document.getElementById("vibAn"); if(va){ va.checked=S.vib; }
+function introWeg(){ var ov=document.getElementById("introOverlay"); if(ov){ ov.style.display="none"; } S.introGesehen=true; speichern(); if(!S.frankfurtStoryGesehen){ S.frankfurtStoryGesehen=true; speichern(); setTimeout(function(){ zeigeStoryStadt("Frankfurt"); },300); } }
+if(S.introGesehen){ var ov2=document.getElementById("introOverlay"); if(ov2){ ov2.style.display="none"; } }
+if(S.klicks>=25 || S.durchspiele>=1){ lastFrei=true; }
+if(stadtIndex()>=1 || S.durchspiele>=1){ lastShopFrei=true; }
+if(stadtIndex()>=2 || S.durchspiele>=1){ lastOutfitFrei=true; }
+function prestigeMulti(){ return Math.pow(1.2, S.prestige); }
+function techMulti(t){ return 1 + S.tech[t]*0.25; }
+function outfitMulti(){ return outfitGesamtMulti(); }
+function outfitSpeed(){ if(!S.outfitAktiv){ return 1; } var o=getOutfitById(S.outfitAktiv); if(!o){ return 1; } return 1+outfitEffektivSpeed(o); }
+function einhornAktiv(){ return S.einhorn || Date.now()<S.einhornBis; }
+function einhornMulti(){ if(einhornAktiv()){ return 3; } return 1; }
+function meilensteinAnzahl(lvl){ var ms=[10,25,50,100,200,400,800,1600]; var a=0; for(var i=0;i<ms.length;i++){ if(lvl>=ms[i]){ a++; } } return a; }
+function meilensteinMulti(lvl){ return Math.pow(2, meilensteinAnzahl(lvl)); }
+function istMeilenstein(lvl){ var ms=[10,25,50,100,200,400,800,1600]; for(var i=0;i<ms.length;i++){ if(ms[i]==lvl){ return true; } } return false; }
+function grillWert(lvl){ return 10 * Math.pow(1.15, lvl); }
+function getraenkWert(lvl){ if(lvl<=0){ return 0; } return lvl*2*meilensteinMulti(lvl); }
+function pommesWert(lvl){ if(lvl<=0){ return 0; } return lvl*3*meilensteinMulti(lvl); }
+function lahmacunWert(lvl){ if(lvl<=0){ return 0; } return lvl*5*meilensteinMulti(lvl); }
+function burgerWert(lvl){ if(lvl<=0){ return 0; } return lvl*6*meilensteinMulti(lvl); }
+function speisekarteWert(w){ if(w=="getraenk"){ return getraenkWert(S.getraenk.lvl); } if(w=="pommes"){ return pommesWert(S.pommes.lvl); } if(w=="lahmacun"){ return lahmacunWert(S.lahmacun.lvl); } if(w=="burger"){ return burgerWert(S.burger.lvl); } return 0; }
+function speisekarteSek(w){ return speisekarteWert(w)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*einhornMulti()*einhornKostuemMulti()*(S.werbefrei?2:1); }
+function proKlick(){ return grillWert(S.grill.lvl)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*outfitSpeed()*einhornMulti()*einhornKostuemMulti()*(Date.now()<S.boosterBis?10:1)*(S.werbefrei?2:1); }
+function proSek(){ var b=getraenkWert(S.getraenk.lvl)+pommesWert(S.pommes.lvl)+lahmacunWert(S.lahmacun.lvl)+burgerWert(S.burger.lvl); return b*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*einhornMulti()*einhornKostuemMulti()*(Date.now()<S.boosterBis?10:1)*(S.werbefrei?2:1); }
+function offlineMulti(){ return 0.05 + Math.min(0.25, (S.tech?S.tech.kuehlTech||0:0)*0.05); }
+function standKosten(){ return Math.floor(150000*Math.pow(3.5,S.staende-1)*kostenMulti()); }
+function standFreigeschaltet(){ return berlinOffen() && S.gesamt>=150000; }
+function bisMitternacht(){ var jetzt=new Date(); var mitternacht=new Date(); mitternacht.setHours(24,0,0,0); var diff=mitternacht-jetzt; var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); return h+"h "+m+"m"; }
+function tagesBetrag(){ if(S.tagesAnzahl==0){ return 50000; } return 50000 + S.prestige*10000 + stadtIndex()*20000 + (S.runde-1)*50000 + S.tagesAnzahl*5000 + streakBonusProzent()*2000; }
+function einhornKaufen(){ if(stadtIndex()<4){ alert("Einhorn-Döner erst ab Stadt 5 (Einhorn-Planet)!"); return; } var preis=Math.floor(500000000*kostenMulti()); if(S.einhorn){ alert("Schon freigeschaltet!"); return; } if(S.gesamt<500000000 || S.geld<preis){ alert("Brauchst "+fmt(preis)+" €! Aus echten Einhörnern!"); return; } S.geld-=preis; S.einhorn=true; aliSagen("EINHORN-FLEISCH! 3x Geld! Aus echten Einhörnern!"); alert("EINHORN-DÖNER! 3x Geld für immer! Aus echten Einhörnern!"); questsDirty=true; speichern(); renderEinhorn(); }
+function renderEinhorn(){ var neu=einhornAktiv()?"1":"0"; if(neu==lastEinhorn && S.einhorn==lastEinhornHat){ return; } lastEinhorn=neu; lastEinhornHat=S.einhorn; var dw=document.getElementById("doenerWrap"); if(dw){ dw.classList.toggle("einhorn", einhornAktiv()); } setText("spiess",einhornAktiv()?"🦄":"🥙"); setText("fleischMain",einhornAktiv()?"🌈":"🥩"); var eb=document.getElementById("einhornBanner"); if(eb){ eb.style.display=einhornAktiv()?"block":"none"; } if(S.einhorn){ setText("einhornBtn2","Aktiv"); var b2=document.getElementById("einhornBtn2"); if(b2){ b2.disabled=true; } } }
+renderEinhorn(); updateTabs();
+if(S.klicks>=25 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
+function aliSagen(t){ setText("aliText",t); if(S.vib && navigator.vibrate){ navigator.vibrate(15); } }
+var vergangen=Math.floor((Date.now()-S.zeit)/1000);
+if(vergangen>60 && vergangen<28800 && proSek()>0){ var b=proSek()*vergangen*offlineMulti(); S.geld+=b; S.gesamt+=b; setTimeout(function(){ aliSagen("Willkommen zurück! +"+fmt(Math.floor(b))+" € verdient! ("+Math.round(offlineMulti()*100)+"% Offline)"); },500); }
+function sound(){ if(!S.sound){ return; } try{ var c=new (window.AudioContext||window.webkitAudioContext)(); var o=c.createOscillator(); o.frequency.value=500; o.connect(c.destination); o.start(); o.stop(c.currentTime+0.07); }catch(e){} if(S.vib && navigator.vibrate){ navigator.vibrate(8); } }
+function tippen(e){ if(Date.now()<cooldownBis){ return; } var dauer=cooldownDauer(); cooldownBis=Date.now()+dauer; if(e && e.preventDefault){ e.preventDefault(); } var dw2=document.getElementById("doenerWrap"); if(dw2){ dw2.classList.add("cooldown"); setTimeout(function(){ dw2.classList.remove("cooldown"); },dauer); } var m=Date.now()<S.bonusBis?2:1; var g=proKlick()*m; S.geld+=g; S.gesamt+=g; S.klicks++; S.tagesGeldHeute+=g; questsDirty=true; var f=document.createElement("div"); f.className="float"; f.innerText="+"+fmt(Math.floor(g))+" €"; var x=200; var y=300; if(e && e.clientX){ x=e.clientX; y=e.clientY; } f.style.left=(x-20)+"px"; f.style.top=(y-20)+"px"; document.body.appendChild(f); setTimeout(function(){ f.remove(); },800); sound(); if(S.klicks==25){ setTimeout(function(){ zeigeAli25(); },100); } checkQuests(); checkStadt(); renderEinhorn(); updateTabs(); }
+function upgrade(w){ var st=S[w]; if(!st){ return; } var maxLv=(w=="kasse"?1:maxUpgradeLvl()); if(st.lvl>=maxLv){ alert(w=="kasse"?"Der Gerät schon gekauft! Döner produziert sich superschnell!":"Max Level in "+STAEDTE[stadtIndex()].name+" erreicht! Max Lv "+maxUpgradeLvl()+"! Erst in der nächsten Stadt weiter!"); return; } var kostenAnzeige=Math.floor(st.kosten*kostenMulti()); if(S.geld>=kostenAnzeige){ S.geld-=kostenAnzeige; var vorherLvl=st.lvl; st.lvl++; if(w!="kasse"){ if(istSpeisekarte(w)){ st.kosten=speisekarteNaechsteKosten(w,st.lvl); } else if(w=="grill"){ st.kosten=Math.floor(st.kosten*1.3); } else { st.kosten=Math.floor(st.kosten*1.5); } } questsDirty=true; if(w=="grill"){ S.tagesGrillHeute++; } if(w=="kasse" && vorherLvl==0){ setTimeout(function(){ zeigeUnlock("Der Gerät läuft!","Döner produziert sich superschnell!","🤖 💰"); },200); aliSagen("Der Gerät läuft! Döner produziert sich superschnell!"); } if(w!="kasse" && istMeilenstein(st.lvl)){ var mult=meilensteinMulti(st.lvl); aliSagen("BOOM! "+w+" Level "+st.lvl+"! x"+mult+"!"); alert("MEILENSTEIN! "+w+" Level "+st.lvl+"! x"+mult+"!"); } else if(!(w=="kasse" && vorherLvl==0)){ aliSagen("Neues Upgrade!"); } checkQuests(); speichern(); } }
+function kaufStand(){ if(!berlinOffen()){ alert("Stände erst ab Berlin offen!"); return; } if(!standFreigeschaltet()){ alert("Stand erst ab 150k € Gesamt!"); return; } var k=standKosten(); if(S.geld>=k){ S.geld-=k; S.staende++; questsDirty=true; aliSagen("Neuer Stand! Jetzt "+S.staende+" Stände! Alles x"+standMulti()+"!"); alert("NEUER STAND! Alles jetzt x"+standMulti()+"! Vorher x"+(standMulti()/2)+"! Preis nächster Stand: "+fmt(standKosten())+" € (x3,5)"); checkQuests(); speichern(); } else { alert("Brauchst "+fmt(k)+" €"); } }
+function kaufTech(t){ if(t=="kasseTech"){ return; } if(t=="kuehlTech" && !berlinOffen()){ alert("Kühlschrank erst ab Berlin offen!"); return; } if(S.tech[t]>=maxUpgradeLvl()){ alert("Max Level in "+STAEDTE[stadtIndex()].name+" erreicht! Max Lv "+maxUpgradeLvl()+"! Erst in der nächsten Stadt weiter!"); return; } var k=techKosten(t); if(S.geld>=k){ S.geld-=k; S.tech[t]++; aliSagen("Neue Ausstattung!"); speichern(); } else { alert("Brauchst "+fmt(k)+" €"); } }
+function outfitAnziehen(id){ if(!outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul!"); return; } var hat=false; for(var j=0;j<S.outfits.length;j++){ if(S.outfits[j]==id){ hat=true; } } if(!hat){ return; } if(S.outfitAktiv==id){ S.outfitAktiv=null; } else { S.outfitAktiv=id; } var o=getOutfitById(id); aliSagen("Outfit: "+o.name+" Lv "+outfitLevel(id)+"!"); outfitsDirty=true; speichern(); renderOutfits(); }
+function einhornKostuemAnziehen(){ if(!outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul!"); return; } if(!S.einhornKostuemGekauft){ alert("Einhorn-Kostüm erst im Shop für 7,99 € kaufen!"); return; } S.einhornKostuemAn=!S.einhornKostuemAn; aliSagen(S.einhornKostuemAn?"Einhorn-Kostüm an! +100% Einnahmen - Verdoppelt!":"Einhorn-Kostüm aus."); outfitsDirty=true; speichern(); renderOutfits(); }
+function renderQuests(){ if(!questsDirty){ return; } questsDirty=false; var qh=""; for(var qi=0;qi<S.tagesQuests.length;qi++){ var q=S.tagesQuests[qi]; if(q.fertig){ qh+='<div class="q" style="background:#e8ffe8;"><span>✅ '+q.t+'</span><span>Geschafft!</span></div>'; } else { qh+='<div class="q"><span>📅 '+q.t+'</span><span>'+fmt(Math.min(q.fort,q.ziel))+'/'+fmt(q.ziel)+' • +'+fmt(q.belohnung)+' €</span></div>'; } } setHTML("questsTages",qh); var sh=""; for(var si=0;si<S.storyQuests.length;si++){ var sq=S.storyQuests[si]; if(sq.fertig){ sh+='<div class="q" style="background:#e8ffe8;"><span>✅ '+sq.t+'</span><span>Geschafft!</span></div>'; } else { sh+='<div class="q"><span>📖 '+sq.t+'</span><span>'+fmt(Math.min(sq.fort,sq.ziel))+'/'+fmt(sq.ziel)+' • +'+fmt(sq.belohnung)+' €</span></div>'; } } setHTML("questsStory",sh); var naechsteQ=null; for(var nq=0;nq<S.tagesQuests.length;nq++){ if(!S.tagesQuests[nq].fertig){ naechsteQ=S.tagesQuests[nq]; break; } } if(!naechsteQ){ for(var nq2=0;nq2<S.storyQuests.length;nq2++){ if(!S.storyQuests[nq2].fertig){ naechsteQ=S.storyQuests[nq2]; break; } } } setText("questFloatKurz",naechsteQ?naechsteQ.t:"Alle fertig!"); setText("questFloatText",naechsteQ?(naechsteQ.t+" - "+fmt(Math.min(naechsteQ.fort,naechsteQ.ziel))+"/"+fmt(naechsteQ.ziel)+" • +"+fmt(naechsteQ.belohnung)+" €"):"Alle Quests fertig!"); }
+function renderOutfits(){ if(!outfitsDirty){ return; } outfitsDirty=false; try{ setText("kistenAnzahl",S.kisten); setText("grosseKistenAnzahl",S.grosseKisten); setText("outfitAnzahl",S.outfits.length); setText("einhornKostuemStatus",S.einhornKostuemGekauft?(S.einhornKostuemAn?"An (+100%)":"Gekauft - Nicht an"):"Nicht gekauft"); setText("titelName",titelName()); setText("titelInfo","Bonus: +"+Math.round((titelMulti()-1)*100)+"%"); var h=""; if(S.einhornKostuemGekauft){ h+='<div class="card outfit-gott"><div class="upRow"><div><b>🦄 Einhorn-Kostüm (Shop) - Göttlich</b></div><button style="width:auto;padding:8px 14px;" onclick="einhornKostuemAnziehen()">'+(S.einhornKostuemAn?"✅ An":"👔 Anziehen")+'</button></div></div>'; } if(S.outfits.length==0 && !S.einhornKostuemGekauft){ h+='<p style="font-size:13px;color:#888;">Noch keine Outfits! Erreiche Istanbul für deine erste Kiste! 📦</p>'; } for(var i=0;i<OUTFITS.length;i++){ var o=OUTFITS[i]; if(o.id=="einhornKostuem"){ continue; } var bes=false; for(var j=0;j<S.outfits.length;j++){ if(S.outfits[j]==o.id){ bes=true; } } if(!bes){ continue; } var akt=S.outfitAktiv==o.id; var lvl=outfitLevel(o.id); var fort=outfitFortschritt(o.id); var braucht=brauchtFuerLevel(lvl); var kl="outfit-"; if(o.sel=="gew"){ kl+="gew"; } if(o.sel=="selten"){ kl+="selten"; } if(o.sel=="legend"){ kl+="legend"; } if(o.sel=="gott"){ kl+="gott"; } var fortText=""; if(lvl>=5){ fortText="MAX!"; } else { fortText="Fortschritt: "+fort+"/"+braucht+" für Lv "+(lvl+1); } h+='<div class="card '+kl+'"><div class="upRow"><div><b>'+o.emoji+' '+o.name+' - '+(o.sel=="gew"?"Gewöhnlich":o.sel=="selten"?"Selten":o.sel=="legend"?"Legendär":"Göttlich")+' • Lv '+lvl+'/5</b><br><span style="font-size:11px;color:#888;">'+o.besch+' • Effektiv: +'+Math.round(outfitEffektivBonus(o)*100)+'% • '+fortText+'</span></div><button style="width:auto;padding:8px 14px;" onclick="outfitAnziehen(\''+o.id+'\')">'+(akt?"✅ An":"👔 Anziehen")+'</button></div></div>'; } setHTML("outfitListe",h); }catch(err){ console.log("renderOutfits Fehler:",err); } }
+renderOutfits(); renderQuests();
+function werbung(){ if(S.werbefrei){ alert("Du bist werbefrei! Gewinn x2 ist schon immer aktiv!"); return; } if(confirm("Werbung? Gewinn x2 für +5 Min! Aktuell: "+Math.floor(Math.max(0,S.bonusBis-Date.now())/60000)+" Min - Keine Grenze, stapelt sich unendlich!")){ S.bonusBis=Math.max(Date.now(),S.bonusBis)+300000; S.werbungGeschaut++; questsDirty=true; aliSagen("Werbung! Gewinn x2! Jetzt "+Math.floor((S.bonusBis-Date.now())/60000)+" Min! Keine Grenze!"); checkQuests(); speichern(); } }
+function werbungGeld(){ var betrag2=Math.floor(proSek()*300); if(betrag2<=0){ alert("Du verdienst noch kein Auto-Geld! Kauf erst Getränke, Pommes, Lahmacun oder Burger, dann lohnt sich 5 Min Geld!"); return; } if(S.werbefrei){ S.geld+=betrag2; S.gesamt+=betrag2; S.tagesGeldHeute+=betrag2; aliSagen("Werbefrei! +"+fmt(betrag2)+" € (5 Min Geld)!"); checkQuests(); speichern(); return; } if(confirm("1x Werbung schauen für sofort +"+fmt(betrag2)+" €? Das sind 5 Minuten von deinem Auto-Einkommen!")){ S.geld+=betrag2; S.gesamt+=betrag2; S.tagesGeldHeute+=betrag2; S.werbungGeschaut++; questsDirty=true; aliSagen("Werbung! +"+fmt(betrag2)+" € (5 Min Geld)!"); checkQuests(); speichern(); } }
+function machePrestige(){ S.prestige++; S.durchspiele++; S.runde++; S.grosseKisten++; S.geld=0; S.gesamt=0; S.staende=1; S.klicks=0; S.ali25Gesehen=true; S.letzterRang=0; S.letzteStadt=0; S.grill={lvl:0,kosten:150}; S.kasse={lvl:0,kosten:35000}; S.getraenk={lvl:0,kosten:2000}; S.pommes={lvl:0,kosten:4286}; S.lahmacun={lvl:0,kosten:8571}; S.burger={lvl:0,kosten:17143}; S.tech={kasseTech:0,kuehlTech:0}; S.tagesQuests=neueTagesQuests(); S.tagesGeldHeute=0; S.tagesGrillHeute=0; S.tagesStartKlicks=0; questsDirty=true; outfitsDirty=true; var sb=document.getElementById("storyBox"); if(sb){ sb.style.display="block"; } setText("storyText","NEUER TITEL: "+titelName()+"! "+titelStory()); aliSagen("PRESTIGE! Neuer Titel: "+titelName()+"!"); speichern(); renderOutfits(); renderEinhorn(); updateTabs(); alert("PRESTIGE! Neuer Titel: "+titelName()+"! "+titelStory()+" Alles +30% teurer, +20% Einnahmen! Belohnung: 1x Große Kiste (3 Outfits: 2x Legendär + 20% Göttlich)! Öffne sie im Outfit-Tab!"); }
+function checkQuests(){ var heute=new Date().toDateString(); if(S.tagesQuests[0].datum!=heute){ S.tagesQuests=neueTagesQuests(); S.tagesGeldHeute=0; S.tagesGrillHeute=0; S.tagesStartKlicks=S.klicks; questsDirty=true; } for(var i=0;i<S.tagesQuests.length;i++){ var q=S.tagesQuests[i]; if(q.fertig){ continue; } if(q.typ=="tagesKlicks"){ q.fort=S.klicks-S.tagesStartKlicks; } if(q.typ=="tagesGrill"){ q.fort=S.tagesGrillHeute; } if(q.typ=="tagesGeld"){ q.fort=Math.floor(S.tagesGeldHeute); } if(q.typ=="tagesWerbung"){ q.fort=S.werbungGeschaut; } if(q.fort>=q.ziel){ q.fertig=true; S.geld+=q.belohnung; questsDirty=true; aliSagen("Tagesquest fertig! +"+fmt(q.belohnung)+" €!"); zeigeQuestPopup(q,true); } } for(var j=0;j<S.storyQuests.length;j++){ var sq=S.storyQuests[j]; if(sq.fertig){ continue; } if(sq.typ=="klicks"){ sq.fort=S.klicks; } if(sq.typ=="staende"){ sq.fort=S.staende; } if(sq.typ=="grill"){ sq.fort=S.grill.lvl; } if(sq.typ=="kasseFrei"){ if(S.kasse.lvl>=1){ sq.fort=1; } } if(sq.typ=="getraenkFrei"){ if(S.getraenk.lvl>=1){ sq.fort=1; } } if(sq.typ=="gesamtBerlin"){ sq.fort=Math.floor(S.gesamt); } if(sq.typ=="gesamtIstanbul"){ sq.fort=Math.floor(S.gesamt); } if(sq.typ=="gesamtNY"){ sq.fort=Math.floor(S.gesamt); } if(sq.typ=="einhorn"){ if(S.einhorn){ sq.fort=1; } } if(sq.typ=="prestige"){ sq.fort=S.prestige; } if(sq.fort>=sq.ziel){ sq.fertig=true; S.geld+=sq.belohnung; questsDirty=true; aliSagen("Storyquest fertig! +"+fmt(sq.belohnung)+" €!"); zeigeQuestPopup(sq,false); } } }
+function resetAusstattungUndSpeisekarte(){ S.grill={lvl:0,kosten:150}; S.kasse={lvl:0,kosten:35000}; S.getraenk={lvl:0,kosten:2000}; S.pommes={lvl:0,kosten:4286}; S.lahmacun={lvl:0,kosten:8571}; S.burger={lvl:0,kosten:17143}; S.tech={kasseTech:0,kuehlTech:0}; S.staende=1; }
+function checkStadt(){ var geldIdx=0; for(var k=0;k<STAEDTE.length;k++){ if(S.gesamt>=STAEDTE[k].bis){ geldIdx=k; } } if(geldIdx>S.letzteStadt && maxLvlFuerStadt()<5){ return; } var idx=stadtIndex(); if(idx>S.letzteStadt){ S.letzteStadt=idx; var s=STAEDTE[idx]; var istKistenStadt=(idx==2||idx==3); var bel=istKistenStadt?0:Math.floor(s.belohnung*kostenMulti()); S.geld=0; S.geld+=bel; var gibtKiste=(idx>=2); if(gibtKiste){ S.kisten++; } outfitsDirty=true; resetAusstattungUndSpeisekarte(); var b=document.getElementById("rangBanner"); if(b){ b.style.display="block"; if(istKistenStadt){ b.innerHTML="NEUE STADT: "+s.name+"! Belohnung: 📦 1x Kiste!"; } else { b.innerHTML="NEUE STADT: "+s.name+"! Belohnung: +"+fmt(bel)+" €"+(gibtKiste?" + 📦 1x Kiste!":""); } setTimeout(function(){ b.style.display="none"; },6000); } if(idx==4){ storyPrestigeNachher=true; aliSagen("WIR HABEN ES GESCHAFFT! PRESTIGE + GROßE KISTE!"); setTimeout(function(){ zeigeStoryStadt("Planet"); },400); } else { var key=s.name; if(key=="Einhorn-Planet"){ key="Planet"; } if(key=="New York"){ key="New_York"; } if(istKistenStadt){ aliSagen("NEUE STADT: "+s.name+"! Belohnung: 📦 1x Kiste!"); } else { aliSagen("NEUE STADT: "+s.name+"! +"+fmt(bel)+" €!"); } setTimeout(function(){ zeigeStoryStadt(key); },400); } } }
+function toggleEinstellungen(e){ if(e){ e.stopPropagation(); } var el=document.getElementById("einstellungen"); if(!el){ return; } if(el.style.display=="none"){ el.style.display="block"; } else { el.style.display="none"; } }
+function toggleSound(){ S.sound=document.getElementById("soundAn").checked; speichern(); }
+function toggleVib(){ S.vib=document.getElementById("vibAn").checked; speichern(); }
+function resetSpiel(){ if(confirm("Wirklich ALLES löschen?")){ localStorage.removeItem("doenerV44"); location.reload(); } }
+function speichern(){ S.zeit=Date.now(); localStorage.setItem("doenerV44",JSON.stringify(S)); }
+/* TEST-MODUS: Vor Release entfernen */
+function testGeld(betrag){ S.geld+=betrag; S.gesamt+=betrag; S.tagesGeldHeute+=betrag; questsDirty=true; aliSagen("🧪 Test: +"+fmt(betrag)+" €"); checkQuests(); checkStadt(); updateTabs(); speichern(); }
+function test25Doener(){ if(S.klicks<25){ S.klicks=25; } questsDirty=true; aliSagen("🧪 Test: 25 Döner erreicht!"); checkQuests(); updateTabs(); speichern(); }
+function testNaechsteStadt(){ var idx=stadtIndex(); if(idx>=4){ alert("🧪 Schon in der letzten Stadt (Einhorn-Planet)!"); return; } if(S.klicks<25){ S.klicks=25; } if(maxLvlFuerStadt()<5){ S.getraenk.lvl=5; S.getraenk.kosten=speisekarteNaechsteKosten("getraenk",5); } var ziel=STAEDTE[idx+1].bis; if(S.gesamt<ziel){ var diff=ziel-S.gesamt; S.gesamt=ziel; S.geld+=diff; S.tagesGeldHeute+=diff; } questsDirty=true; aliSagen("🧪 Test: Auf nach "+STAEDTE[idx+1].name+"!"); checkQuests(); checkStadt(); updateTabs(); speichern(); }
+function testKiste(gross){ if(gross){ S.grosseKisten++; aliSagen("🧪 Test: +1 Große Kiste"); } else { S.kisten++; aliSagen("🧪 Test: +1 Kiste"); } outfitsDirty=true; renderOutfits(); speichern(); }
+function spielstandExportieren(){ speichern(); var code=btoa(unescape(encodeURIComponent(JSON.stringify(S)))); if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ alert("💾 Spielstand-Code kopiert! Füge ihn irgendwo sicher ein, z. B. in deine Notizen."); },function(){ prompt("Kopiere deinen Spielstand-Code:",code); }); } else { prompt("Kopiere deinen Spielstand-Code:",code); } }
+function spielstandImportieren(){ var code=prompt("Füge deinen Spielstand-Code ein:"); if(!code){ return; } try{ var neu=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(!neu || typeof neu.geld!="number"){ throw new Error("ungueltig"); } if(confirm("Aktuellen Spielstand wirklich durch den importierten ersetzen?")){ localStorage.setItem("doenerV44",JSON.stringify(neu)); location.reload(); } }catch(e){ alert("❌ Das ist kein gültiger Spielstand-Code."); } }
+document.addEventListener("click",function(ev){ var ein=document.getElementById("einstellungen"); var btn=document.getElementById("settingsBtn"); if(!ein || ein.style.display=="none"){ return; } if(btn && btn.contains(ev.target)){ return; } if(ein.contains(ev.target)){ return; } ein.style.display="none"; });
+setInterval(function(){
+try{
+var heuteKiste=new Date().toDateString();
+if(outfitFreigeschaltet() && S.letzterKistenTag!=heuteKiste){ S.letzterKistenTag=heuteKiste; S.kisten++; outfitsDirty=true; }
+var m=Date.now()<S.bonusBis?2:1; var sek=proSek()*m; S.geld+=sek/4; S.gesamt+=sek/4; S.tagesGeldHeute+=sek/4; checkQuests(); checkStadt(); renderEinhorn(); updateTabs(); renderQuests(); renderOutfits();
+var idx=stadtIndex(); var naechste=STAEDTE[Math.min(idx+1,4)];
+setText("geldTop",fmtDezimal(Math.floor(S.geld))+" €");
+setText("geldTopSek",fmt(Math.floor(sek))+" €/Sek");
+setText("geldTopRang",STAEDTE[idx].name);
+setText("geld",fmt(Math.floor(S.geld))+" €"+(m==2?" Gewinn x2":"")+(Date.now()<S.boosterBis?" 10x":"")+(einhornAktiv()?" 3x":"")+(S.werbefrei?" 🚫 Werbung aus":""));
+setText("ziel","Stadt: "+STAEDTE[idx].name);
+setText("streakAnzahl",S.streak);
+setText("streakBonus",streakBonusProzent());
+var sbStreak=document.getElementById("streakBox"); if(sbStreak){ sbStreak.style.display=nachMitternachtSichtbar()?"block":"none"; }
+var tb=document.getElementById("titelBox"); if(tb){ tb.style.display=nachMitternachtSichtbar()?"block":"none"; }
+var bal=document.getElementById("balken"); if(bal){ bal.style.width=Math.min(100,S.gesamt/5000000*100)+"%"; }
+if(idx>=4){ setText("zielStadt","Alle geschafft! Prestige!"); setText("zielText","Du hast alle Städte! Prestige +20% + Große Kiste startet!"); var sb3=document.getElementById("stadtBalken"); if(sb3){ sb3.style.width="100%"; } } else { setText("zielStadt",naechste.name); var geldIdx2=0; for(var kk=0;kk<STAEDTE.length;kk++){ if(S.gesamt>=STAEDTE[kk].bis){ geldIdx2=kk; } } if(geldIdx2>idx){ setText("zielText","Geld für "+naechste.name+" erreicht! Brauchst noch Lv 5 in Ausstattung oder Speisekarte! ("+maxLvlFuerStadt()+"/5)"); var sb4b=document.getElementById("stadtBalken"); if(sb4b){ sb4b.style.width="100%"; } } else { setText("zielText","Noch "+fmt(naechste.bis-Math.floor(S.gesamt))+" € bis "+naechste.name+"!"); var sb4=document.getElementById("stadtBalken"); if(sb4){ sb4.style.width=Math.min(100,S.gesamt/naechste.bis*100)+"%"; } } }
+var rest=Math.max(0,S.bonusBis-Date.now());
+setText("werbungTimer",S.werbefrei?"🚫 Werbefrei - Gewinn x2 immer aktiv!":(rest>0?"Gewinn x2 noch "+Math.floor(rest/60000)+" Min • Keine Grenze!":""));
+var af=document.getElementById("adFloat"); if(af){ af.style.display=S.werbefrei?"none":"flex"; }
+var af2=document.getElementById("adFloat2"); if(af2){ af2.style.display="flex"; }
+setText("adFloatInfo",rest>0?"• "+Math.floor(rest/60000)+" Min":"");
+setText("adFloat2Info","• +"+fmt(Math.floor(proSek()*300))+" €");
+var cdRest=Math.max(0,cooldownBis-Date.now());
+var cb=document.getElementById("cooldownBar"); if(cb){ cb.style.width=(100 - cdRest/cooldownDauer()*100)+"%"; }
+setText("grillLvl",S.grill.lvl);
+setText("standAnzahl",S.staende);
+setText("standMulti",standMulti());
+setText("grillKosten",fmt(Math.floor(S.grill.kosten*kostenMulti()))+" €");
+kannKaufenBtn("grillBtn",S.grill.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.grill.kosten*kostenMulti()));
+if(S.grill.lvl>=maxUpgradeLvl()){ setText("grillKosten","MAX"); }
+if(berlinOffen()){ setText("standKosten",fmt(standKosten())+" €"); setText("standLockText",""); } else { setText("standKosten","🔒 Berlin"); setText("standLockText","🔒 Erst ab Berlin offen"); }
+kannKaufenBtn("standBtn",berlinOffen() && standFreigeschaltet() && S.geld>=standKosten());
+if(S.kasse.lvl==0){ setText("kasseBtnText",fmt(Math.floor(S.kasse.kosten*kostenMulti()))+" €"); } else { setText("kasseBtnText","Aktiv"); }
+kannKaufenBtn("kasseBtn",S.kasse.lvl<1 && S.geld>=Math.floor(S.kasse.kosten*kostenMulti()));
+if(S.getraenk.lvl==0){ setText("getraenkLvlText","Nicht gekauft"); setText("getraenkBtnText",fmt(Math.floor(S.getraenk.kosten*kostenMulti()))+" €"); } else { setText("getraenkLvlText","Lv "+S.getraenk.lvl); setText("getraenkBtnText",fmt(Math.floor(S.getraenk.kosten*kostenMulti()))+" €"); }
+kannKaufenBtn("getraenkBtn",S.getraenk.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.getraenk.kosten*kostenMulti()));
+if(S.getraenk.lvl>=maxUpgradeLvl()){ setText("getraenkBtnText","MAX"); }
+setText("getraenkSek","Verdienst: "+fmt(Math.floor(speisekarteSek("getraenk")))+" €/Sek");
+if(S.pommes.lvl==0){ setText("pommesLvlText","Nicht gekauft"); setText("pommesBtnText",fmt(Math.floor(S.pommes.kosten*kostenMulti()))+" €"); } else { setText("pommesLvlText","Lv "+S.pommes.lvl); setText("pommesBtnText",fmt(Math.floor(S.pommes.kosten*kostenMulti()))+" €"); }
+kannKaufenBtn("pommesBtn",S.pommes.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.pommes.kosten*kostenMulti()));
+if(S.pommes.lvl>=maxUpgradeLvl()){ setText("pommesBtnText","MAX"); }
+setText("pommesSek","Verdienst: "+fmt(Math.floor(speisekarteSek("pommes")))+" €/Sek");
+if(S.lahmacun.lvl==0){ setText("lahmacunLvlText","Nicht gekauft"); setText("lahmacunBtnText",fmt(Math.floor(S.lahmacun.kosten*kostenMulti()))+" €"); } else { setText("lahmacunLvlText","Lv "+S.lahmacun.lvl); setText("lahmacunBtnText",fmt(Math.floor(S.lahmacun.kosten*kostenMulti()))+" €"); }
+kannKaufenBtn("lahmacunBtn",S.lahmacun.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.lahmacun.kosten*kostenMulti()));
+if(S.lahmacun.lvl>=maxUpgradeLvl()){ setText("lahmacunBtnText","MAX"); }
+setText("lahmacunSek","Verdienst: "+fmt(Math.floor(speisekarteSek("lahmacun")))+" €/Sek");
+if(S.burger.lvl==0){ setText("burgerLvlText","Nicht gekauft"); setText("burgerBtnText",fmt(Math.floor(S.burger.kosten*kostenMulti()))+" €"); } else { setText("burgerLvlText","Lv "+S.burger.lvl); setText("burgerBtnText",fmt(Math.floor(S.burger.kosten*kostenMulti()))+" €"); }
+kannKaufenBtn("burgerBtn",S.burger.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.burger.kosten*kostenMulti()));
+if(S.burger.lvl>=maxUpgradeLvl()){ setText("burgerBtnText","MAX"); }
+setText("burgerSek","Verdienst: "+fmt(Math.floor(speisekarteSek("burger")))+" €/Sek");
+kannKaufenBtn("einhornBtn2",!S.einhorn && stadtIndex()>=4 && S.geld>=Math.floor(500000000*kostenMulti()));
+setText("kuehlTechLvl",S.tech.kuehlTech);
+if(berlinOffen()){ setText("kuehlTechKosten",fmt(techKosten("kuehlTech"))+" €"); setText("kuehlLockText",""); } else { setText("kuehlTechKosten","🔒 Berlin"); setText("kuehlLockText","🔒 Erst ab Berlin offen"); }
+kannKaufenBtn("kuehlTechBtn",berlinOffen() && S.tech.kuehlTech<maxUpgradeLvl() && S.geld>=techKosten("kuehlTech"));
+if(berlinOffen() && S.tech.kuehlTech>=maxUpgradeLvl()){ setText("kuehlTechKosten","MAX"); }
+setText("muenzen",S.muenzen);
+if(Date.now()-lastSave>5000){ lastSave=Date.now(); speichern(); }
+}catch(e){ console.log("Loop Fehler abgefangen",e); }
+},250);
+</script>
+</body>
+</html>
