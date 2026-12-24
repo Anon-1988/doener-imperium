@@ -512,5 +512,128 @@ if(Date.now()-lastSave>5000){ lastSave=Date.now(); speichern(); }
 }catch(e){ console.log("Loop Fehler abgefangen",e); }
 },250);
 </script>
+  <script>
+// ===== UPDATE: Gerät, Werbung, Einhornfleisch, Prestige, Bugs =====
+if(S.einhornfleisch==null){ S.einhornfleisch=false; }
+
+// Der Gerät: Schneiden 0,1 -> 0,3 Sekunden
+function cooldownDauer(){ if(S && S.kasse && S.kasse.lvl>0){ return 300; } return 500; }
+
+// Alle Ausstattungen/Speisekarte: doppelt so viel pro Sekunde
+function getraenkWert(lvl){ if(lvl<=0){ return 0; } return lvl*4*meilensteinMulti(lvl); }
+function pommesWert(lvl){ if(lvl<=0){ return 0; } return lvl*6*meilensteinMulti(lvl); }
+function lahmacunWert(lvl){ if(lvl<=0){ return 0; } return lvl*10*meilensteinMulti(lvl); }
+function burgerWert(lvl){ if(lvl<=0){ return 0; } return lvl*12*meilensteinMulti(lvl); }
+
+// Einhornfleisch: +20% auf alles, auch Dönermesser, bleibt bei Prestige
+function einhornfleischMulti(){ return S.einhornfleisch?1.2:1; }
+var _proKlickAlt=proKlick; proKlick=function(){ return _proKlickAlt()*einhornfleischMulti(); };
+var _proSekAlt=proSek; proSek=function(){ return _proSekAlt()*einhornfleischMulti(); };
+var _speisekarteSekAlt=speisekarteSek; speisekarteSek=function(w){ return _speisekarteSekAlt(w)*einhornfleischMulti(); };
+function kaufEinhornfleisch(){
+  if(S.einhornfleisch){ alert("Einhornfleisch schon aktiv! +20% auf alles!"); return; }
+  if(stadtIndex()<4){ alert("Einhornfleisch erst auf dem Einhorn-Planeten!"); return; }
+  var preis=Math.floor(1000000*kostenMulti());
+  if(S.geld<preis){ alert("Brauchst "+fmt(preis)+" € für Einhornfleisch!"); return; }
+  S.geld-=preis; S.einhornfleisch=true;
+  alert("🦄🥩 EINHORNFLEISCH! +20% auf alles, auch aufs Dönermesser! Verschwindet nicht bei Prestige!");
+  aliSagen("🦄🥩 Einhornfleisch! +20% auf ALLES!");
+  speichern();
+}
+// Einhornfleisch-Zeile in die Ausstattung einbauen
+(function(){
+  var ziel=document.getElementById("kuehlTechBtn");
+  if(!ziel){ return; }
+  var reihe=ziel.closest(".upRow");
+  var div=document.createElement("div");
+  div.className="upRow"; div.id="einhornfleischRow"; div.style.display="none";
+  div.innerHTML='<div><b>🦄🥩 Einhornfleisch</b><br><span style="font-size:11px;color:#888;">+20% auf alles, auch Dönermesser • Bleibt bei Prestige</span></div><button class="upgradeBtn" id="einhornfleischBtn" onclick="kaufEinhornfleisch()"><span id="einhornfleischBtnText">1m €</span></button>';
+  reihe.parentNode.insertBefore(div, reihe.nextSibling);
+})();
+
+// Werbung harmoniert + 15 Min Cooldown bei 5-Min-Geld
+function werbungGeld(){
+  var cd=Math.max(0,(S.werbungGeldBis||0)-Date.now());
+  if(cd>0){ alert("⏳ 5 Min Geld ist im Cooldown! Noch "+Math.ceil(cd/60000)+" Min warten."); return; }
+  var bonusM=Date.now()<S.bonusBis?2:1;
+  var betrag=Math.floor(proSek()*300*bonusM);
+  if(betrag<=0){ alert("Du verdienst noch kein Auto-Geld! Kauf erst Getränke, Pommes, Lahmacun oder Burger!"); return; }
+  var txt=bonusM==2?" (inkl. Gewinn x2!)":"";
+  if(S.werbefrei || confirm("1x Werbung schauen für sofort +"+fmt(betrag)+" €? 5 Minuten Auto-Einkommen"+txt+" Danach 15 Min Cooldown.")){
+    S.geld+=betrag; S.gesamt+=betrag; S.tagesGeldHeute+=betrag;
+    if(!S.werbefrei){ S.werbungGeschaut++; }
+    S.werbungGeldBis=Date.now()+900000; questsDirty=true;
+    aliSagen("Werbung! +"+fmt(betrag)+" € (5 Min Geld)"+txt+" Cooldown 15 Min!");
+    checkQuests(); speichern();
+  }
+}
+
+// Bugfix: Quests unten links aufklappen
+var qfEl=document.getElementById("questFloat");
+if(qfEl){ qfEl.style.zIndex="105"; }
+function toggleQuestFloat(){
+  var d=document.getElementById("questFloatDetail"); if(!d){ return; }
+  var offen=d.style.display=="block";
+  d.style.display=offen?"none":"block";
+  var q=document.getElementById("questFloat"); if(q){ q.style.maxWidth=offen?"130px":"230px"; }
+}
+
+// Bugfix: Outfit-Werbung gibt sichtbar Belohnung
+function werbungFuerOutfit(){
+  if(!outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul!"); return; }
+  if(S.werbefrei){
+    var heute=new Date().toDateString();
+    if(S.letzterOutfitGratisTag==heute){ alert("Werbefrei: Heute schon 1x Gratis-Outfit geholt! Morgen wieder!"); return; }
+    S.letzterOutfitGratisTag=heute;
+    var txt0=gibOutfit(zufallsGew());
+    setText("kistenErgebnis","🎉 Werbefrei Gratis-Outfit! "+txt0);
+    alert("🎉 Belohnung: "+txt0);
+    outfitsDirty=true; speichern(); renderOutfits(); return;
+  }
+  if(confirm("1x Werbung schauen für 1x Gewöhnliches Outfit?")){
+    S.werbungGeschaut++;
+    var txt2=gibOutfit(zufallsGew());
+    setText("kistenErgebnis","🎉 Werbung geschaut! "+txt2);
+    alert("🎉 Werbung geschaut! Belohnung: "+txt2);
+    aliSagen("Werbung = Outfit! "+txt2);
+    questsDirty=true; outfitsDirty=true; checkQuests(); speichern(); renderOutfits();
+  }
+}
+
+// Prestige erst nach Einhorn-Planet durchspielen: 30m erreichen + 10m dort = 40m gesamt
+// Tagesquests werden bei Prestige NICHT resettet
+var _machePrestigeAlt=machePrestige;
+machePrestige=function(){
+  var tq=S.tagesQuests, tg=S.tagesGeldHeute, tgr=S.tagesGrillHeute;
+  var klickFort=Math.max(0,S.klicks-(S.tagesStartKlicks||0));
+  _machePrestigeAlt();
+  S.tagesQuests=tq; S.tagesGeldHeute=tg; S.tagesGrillHeute=tgr;
+  S.tagesStartKlicks=-klickFort; questsDirty=true; speichern();
+};
+var _checkStadtAlt=checkStadt;
+checkStadt=function(){
+  _checkStadtAlt();
+  storyPrestigeNachher=false; // kein Sofort-Prestige mehr beim Ankommen
+  if(stadtIndex()>=4 && S.gesamt>=40000000 && !S.prestigeLaeuft){
+    S.prestigeLaeuft=true;
+    setTimeout(function(){
+      alert("🦄 EINHORN-PLANET DURCHGESPIELT! 10m € geschafft! PRESTIGE + GROßE KISTE!");
+      machePrestige(); S.prestigeLaeuft=false; speichern();
+    },300);
+  }
+};
+
+// Anzeige: Cooldown + Einhornfleisch-Zeile laufend aktualisieren
+setInterval(function(){
+  var cd=Math.max(0,(S.werbungGeldBis||0)-Date.now());
+  setText("adFloat2Info", cd>0 ? "• ⏳ "+Math.ceil(cd/60000)+" Min"
+    : "• +"+fmt(Math.floor(proSek()*300*(Date.now()<S.bonusBis?2:1)))+" €");
+  var b=document.getElementById("adFloat2"); if(b){ b.style.opacity=cd>0?"0.55":"1"; }
+  var row=document.getElementById("einhornfleischRow");
+  if(row){ row.style.display=(stadtIndex()>=4||S.einhornfleisch)?"flex":"none"; }
+  setText("einhornfleischBtnText", S.einhornfleisch?"Aktiv +20%":fmt(Math.floor(1000000*kostenMulti()))+" €");
+  kannKaufenBtn("einhornfleischBtn", !S.einhornfleisch && stadtIndex()>=4 && S.geld>=Math.floor(1000000*kostenMulti()));
+},250);
+  </script>
 </body>
 </html>
