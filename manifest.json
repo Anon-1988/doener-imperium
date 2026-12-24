@@ -1,0 +1,16 @@
+{
+  "name": "Döner Imperium",
+  "short_name": "Döner Imperium",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#14b8c4",
+  "theme_color": "#14b8c4",
+  "icons": [
+    {
+      "src": "IMG-20261224-WA0001.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
