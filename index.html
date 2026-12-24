@@ -264,7 +264,7 @@ var og=document.getElementById("outfitGesperrt"); if(og){ og.style.display=outfi
 setText("shopNoch",fmt(Math.max(0,5000000-Math.floor(S.gesamt)))+" €");
 }
 function toggleQuestFloat(){ var d=document.getElementById("questFloatDetail"); if(!d){ return; } d.style.display=d.style.display=="block"?"none":"block"; }
-var STAEDTE=[{name:"Frankfurt",bis:0,belohnung:0},{name:"Berlin",bis:1000000,belohnung:1000},{name:"Istanbul",bis:1500000,belohnung:1500},{name:"New York",bis:2000000,belohnung:2000},{name:"Einhorn-Planet",bis:30000000,belohnung:3000}];
+var STAEDTE=[{name:"Frankfurt",bis:0,belohnung:0},{name:"Berlin",bis:1000000,belohnung:1000},{name:"Istanbul",bis:2500000,belohnung:1500},{name:"New York",bis:4500000,belohnung:2000},{name:"Einhorn-Planet",bis:7000000,belohnung:3000}];
 var MAX_LVL=[10,25,50,100,250];
 function maxUpgradeLvl(){ return MAX_LVL[stadtIndex()]; }
 function maxLvlFuerStadt(){ if(!S){ return 0; } var m=0; if(S.grill){ m=Math.max(m,S.grill.lvl||0); } if(S.getraenk){ m=Math.max(m,S.getraenk.lvl||0); } if(S.pommes){ m=Math.max(m,S.pommes.lvl||0); } if(S.lahmacun){ m=Math.max(m,S.lahmacun.lvl||0); } if(S.burger){ m=Math.max(m,S.burger.lvl||0); } if(S.tech){ m=Math.max(m,S.tech.kuehlTech||0); } return m; }
