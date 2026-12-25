@@ -679,5 +679,47 @@ setInterval(function(){
   kannKaufenBtn("efBtn",!S.einhornfleisch&&idx>=4&&S.geld>=Math.floor(1000000*kostenMulti()));
 },100);
 </script>
+<script>
+// ===== NEU: Updates nacheinander + Werbung erst danach =====
+var SPEISE_REIHENFOLGE=["getraenk","pommes","lahmacun","burger"];
+var SPEISE_NAMEN={getraenk:"Getränke",pommes:"Pommes",lahmacun:"Lahmacun",burger:"Burger + Pommes"};
+
+function speiseFreigeschaltet(w){
+  var i=SPEISE_REIHENFOLGE.indexOf(w);
+  if(i<=0){ return true; }
+  var vorher=SPEISE_REIHENFOLGE[i-1];
+  return S[vorher] && S[vorher].lvl>0;
+}
+function hatAutoGeldUpdate(){
+  for(var i=0;i<SPEISE_REIHENFOLGE.length;i++){
+    var w=SPEISE_REIHENFOLGE[i];
+    if(S[w] && S[w].lvl>0){ return true; }
+  }
+  return false;
+}
+
+var _upgradeAlt=upgrade;
+upgrade=function(w){
+  if(SPEISE_REIHENFOLGE.indexOf(w)>=0 && !speiseFreigeschaltet(w)){
+    var i=SPEISE_REIHENFOLGE.indexOf(w);
+    alert("🔒 Erst "+SPEISE_NAMEN[SPEISE_REIHENFOLGE[i-1]]+" freischalten!");
+    return;
+  }
+  _upgradeAlt(w);
+};
+
+setInterval(function(){
+  for(var i=0;i<SPEISE_REIHENFOLGE.length;i++){
+    var w=SPEISE_REIHENFOLGE[i];
+    var btn=document.getElementById(w+"Btn");
+    if(btn){
+      var reihe=btn.closest(".upRow");
+      if(reihe){ reihe.style.display=speiseFreigeschaltet(w)?"flex":"none"; }
+    }
+  }
+  var ad2=document.getElementById("adFloat2");
+  if(ad2){ ad2.style.display=hatAutoGeldUpdate()?"flex":"none"; }
+},100);
+</script>
 </body>
 </html>
