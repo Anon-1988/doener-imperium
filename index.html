@@ -679,6 +679,10 @@ setInterval(function(){
   kannKaufenBtn("efBtn",!S.einhornfleisch&&idx>=4&&S.geld>=Math.floor(1000000*kostenMulti()));
 },100);
 </script>
+<style>
+#adFloat2{display:none !important;}
+body.hatUpdate #adFloat2{display:flex !important;}
+</style>
 <script>
 // ===== NEU: Updates nacheinander + Werbung erst danach =====
 var SPEISE_REIHENFOLGE=["getraenk","pommes","lahmacun","burger"];
@@ -717,8 +721,7 @@ setInterval(function(){
       if(reihe){ reihe.style.display=speiseFreigeschaltet(w)?"flex":"none"; }
     }
   }
-  var ad2=document.getElementById("adFloat2");
-  if(ad2){ ad2.style.display=hatAutoGeldUpdate()?"flex":"none"; }
+  document.body.classList.toggle("hatUpdate",hatAutoGeldUpdate());
 },100);
 </script>
 </body>
