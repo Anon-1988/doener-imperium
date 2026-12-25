@@ -727,5 +727,10 @@ setInterval(function(){
   document.documentElemento.classList.toggle("hatUpdate",hatAutoGeldUpdate());
 },100);
 </script>
+<script>
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
 </body>
 </html>
