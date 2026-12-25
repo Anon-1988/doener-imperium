@@ -681,7 +681,7 @@ setInterval(function(){
 </script>
 <style>
 #adFloat2{display:none !important;}
-body.hatUpdate #adFloat2{display:flex !important;}
+html.hatUpdate #adFloat2{display:flex !important;}
 </style>
 <script>
 // ===== NEU: Updates nacheinander + Werbung erst danach =====
@@ -721,7 +721,7 @@ setInterval(function(){
       if(reihe){ reihe.style.display=speiseFreigeschaltet(w)?"flex":"none"; }
     }
   }
-  document.body.classList.toggle("hatUpdate",hatAutoGeldUpdate());
+  document.documentElemento.classList.toggle("hatUpdate",hatAutoGeldUpdate());
 },100);
 </script>
 </body>
