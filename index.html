@@ -67,17 +67,19 @@ button:disabled{background:#e0e8f0!important;color:#999!important}
 #stadtBalken{height:100%;background:linear-gradient(90deg,#ff9ff3,#7ec8ff);width:0%}
 #startHinweis{background:#fff3b0;border-radius:14px;padding:10px;margin:8px 0;font-size:13px;font-weight:700}
 #doenerWrap{position:relative;display:inline-block;margin:6px 0;cursor:pointer;z-index:5;touch-action:manipulation;width:180px;height:280px}
-#spiessCSS{position:absolute;left:50%;top:0;transform:translateX(-50%);width:140px;height:260px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
-#spiessStabOben{width:8px;height:22px;background:linear-gradient(90deg,#666,#ccc,#666);margin:0 auto;border-radius:4px 4px 0 0}
-#fleischBlock{position:relative;width:140px;height:200px;margin:0 auto;clip-path:polygon(12% 0,88% 0,98% 12%,100% 32%,92% 58%,78% 82%,62% 96%,52% 100%,48% 100%,38% 96%,22% 82%,8% 58%,0% 32%,2% 12%);background:repeating-linear-gradient(0deg,#7a3a17 0px,#8a441c 4px,#a85e28 7px,#c07a35 10px,#8a441c 13px,#6e2f12 16px,#9c5522 19px,#b26a30 22px,#7a3a17 25px);box-shadow:inset -14px 0 22px rgba(0,0,0,.35),inset 14px 0 22px rgba(255,220,160,.35)}
-#spiessStabUnten{width:8px;height:30px;background:linear-gradient(90deg,#666,#ddd,#666);margin:-2px auto 0 auto;border-radius:0 0 4px 4px}
-#messerMain{position:absolute;right:0;top:70px;font-size:44px;z-index:3;animation:schneidenMain .6s infinite alternate;transform:scaleX(-1)}
-@keyframes schneidenMain{from{transform:scaleX(-1) translateY(0) rotate(0)}to{transform:scaleX(-1) translateY(28px) rotate(22deg)}}
+#spiessBild{height:88%;max-width:65%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;transition:transform .08s;user-select:none;-webkit-user-drag:none}
+#schiene{position:absolute;right:14%;top:10%;width:8px;height:72%;background:linear-gradient(90deg,#7c8590,#e5e7eb,#7c8590);border-radius:4px;pointer-events:none}
+#maschine{position:absolute;right:5%;top:10%;width:78px;height:66px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+#klinge{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#cbd5e1 17% 54%,#64748b 55% 62%,#e2e8f0 63%);border:2px solid #64748b}
+#maschine.an #klinge{animation:klingeDreh .18s linear infinite}
+@keyframes klingeDreh{to{transform:rotate(360deg)}}
+#gehaeuse{position:absolute;right:0;top:9px;width:54px;height:48px;background:linear-gradient(145deg,#f8fafc,#9aa3ad);border:2px solid #6b7280;border-radius:14px}
+#griff{position:absolute;right:9px;top:0;width:36px;height:15px;background:#374151;border-radius:8px}
 #fleischMain{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:20px;z-index:1;animation:fallen .9s infinite}
 @keyframes fallen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(18px)}}
-#doenerWrap:active #spiessCSS{transform:translateX(-50%) scale(.94)}
-#doenerWrap.einhorn #fleischBlock{filter:hue-rotate(280deg) saturate(1.8) drop-shadow(0 0 18px #ff9ff3)}
-#doenerWrap.cooldown #spiessCSS{opacity:.5;filter:grayscale(.5)}
+#doenerWrap:active #spiessBild{transform:translateX(-50%) scale(.94)}
+#doenerWrap.einhorn #spiessBild{filter:hue-rotate(280deg) saturate(1.8) drop-shadow(0 0 18px #ff9ff3)}
+#doenerWrap.cooldown #spiessBild{opacity:.5;filter:grayscale(.5)}
 .dampf{position:absolute;top:-10px;font-size:20px;animation:dampfHoch 1.8s infinite;opacity:0;pointer-events:none;z-index:1}
 @keyframes dampfHoch{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:0;transform:translateY(-32px)}}
 #cooldownBg{background:#e0eefb;border-radius:999px;height:10px;overflow:hidden;width:200px;margin:6px auto}
