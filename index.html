@@ -67,7 +67,7 @@ button:disabled{background:#e0e8f0!important;color:#999!important}
 #stadtBalken{height:100%;background:linear-gradient(90deg,#ff9ff3,#7ec8ff);width:0%}
 #startHinweis{background:#fff3b0;border-radius:14px;padding:10px;margin:8px 0;font-size:13px;font-weight:700}
 #doenerWrap{position:relative;display:inline-block;margin:6px 0;cursor:pointer;z-index:5;touch-action:manipulation;width:180px;height:280px}
-#spiessBild{height:330px;max-width:70%;position:relative;z-index:1;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;transition:transform .08s;user-select:none;-webkit-user-drag:none}
+#spiessBild{position:absolute;left:42%;top:0;height:330px;max-width:70%;transform:translateX(-50%);z-index:1;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));transition:transform .08s}
 #schiene{position:absolute;right:14%;top:10%;width:8px;height:72%;background:linear-gradient(90deg,#7c8590,#e5e7eb,#7c8590);border-radius:4px;pointer-events:none;z-index:2}
 #maschine{position:absolute;right:5%;top:10%;width:78px;height:66px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));z-index:3}
 #klinge{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#cbd5e1 17% 54%,#64748b 55% 62%,#e2e8f0 63%);border:2px solid #64748b}
@@ -77,7 +77,7 @@ button:disabled{background:#e0e8f0!important;color:#999!important}
 #griff{position:absolute;right:9px;top:0;width:36px;height:15px;background:#374151;border-radius:8px}
 #fleischMain{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:20px;z-index:1;animation:fallen .9s infinite}
 @keyframes fallen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(18px)}}
-#doenerWrap:active #spiessBild{transform:translateX(-50%) scale(.94)}
+#doenerWrap:active #spiessBild{transform:translateX(-50%) scale(.97)}
 #doenerWrap.einhorn #spiessBild{filter:hue-rotate(280deg) saturate(1.8) drop-shadow(0 0 18px #ff9ff3)}
 #doenerWrap.cooldown #spiessBild{opacity:.5;filter:grayscale(.5)}
 .dampf{position:absolute;top:-10px;font-size:20px;animation:dampfHoch 1.8s infinite;opacity:0;pointer-events:none;z-index:1}
