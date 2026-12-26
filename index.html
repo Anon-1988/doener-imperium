@@ -73,14 +73,14 @@ button:disabled{background:#e0e8f0!important;color:#999!important}
 #klinge{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#cbd5e1 17% 54%,#64748b 55% 62%,#e2e8f0 63%);border:2px solid #64748b}
 #maschine.an #klinge{animation:klingeDreh .18s linear infinite}
 @keyframes klingeDreh{to{transform:rotate(360deg)}}
-#gehaeuse{position:absolute;right:0;top:9px;width:54px;height:48px;background:linear-gradient(145deg,#f8fafc,#9aa3ad);border:2px solid #6b7280;border-radius:14px}
+#gehaeuse{position:absolute;right:0;top:9px;width:32px;height:48px;background:linear-gradient(145deg,#f8fafc,#9aa3ad);border:2px solid #6b7280;border-radius:14px}
 #griff{position:absolute;right:9px;top:0;width:36px;height:15px;background:#374151;border-radius:8px}
-#fleischMain{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:20px;z-index:1;animation:fallen .9s infinite}
+#fleischMain{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:20px;z-index:1;opacity:0}
 @keyframes fallen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(18px)}}
 #doenerWrap:active #spiessBild{transform:translateX(-50%) scale(.97)}
 #doenerWrap.einhorn #spiessBild{filter:hue-rotate(280deg) saturate(1.8) drop-shadow(0 0 18px #ff9ff3)}
 #doenerWrap.cooldown #spiessBild{opacity:.5;filter:grayscale(.5)}
-.dampf{position:absolute;top:-10px;font-size:20px;animation:dampfHoch 1.8s infinite;opacity:0;pointer-events:none;z-index:1}
+.dampf{position:absolute;top:-10px;font-size:20px;display:none;opacity:0;pointer-events:none;z-index:1}
 @keyframes dampfHoch{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:0;transform:translateY(-32px)}}
 #cooldownBg{background:#e0eefb;border-radius:999px;height:10px;overflow:hidden;width:200px;margin:6px auto}
 #cooldownBar{height:100%;background:#ff9f1a;width:100%}
