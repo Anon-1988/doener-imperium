@@ -424,6 +424,18 @@ renderEinhorn(); updateTabs();
 if(S.klicks>=25 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
 function aliSagen(t){ setText("aliText",t); if(S.vib && navigator.vibrate){ navigator.vibrate(15); } }
 var vergangen=Math.floor((Date.now()-S.zeit)/1000);
+var offlineSekunden=Math.min(vergangen,28800);
+if(vergangen>60 && proSek()>0){
+  var b=Math.floor(proSek()*offlineSekunden*offlineMulti());
+  S.geld+=b;
+  S.gesamt+=b;
+  var stunden=Math.floor(offlineSekunden/3600);
+  var minuten=Math.floor((offlineSekunden%3600)/60);
+  setTimeout(function(){
+    alert("Willkommen zurück, Chef!\n\nAli hat in "+stunden+" Std. "+minuten+" Min. für dich gearbeitet.\n\n+"+fmt(b)+" € Offline-Einnahmen"+(vergangen>28800?"\n\nMaximal 8 Stunden werden ausgezahlt.":""));
+    aliSagen("Willkommen zurück! +"+fmt(b)+" € verdient!");
+  },600);
+}
 if(vergangen>60 && vergangen<28800 && proSek()>0){ var b=proSek()*vergangen*offlineMulti(); S.geld+=b; S.gesamt+=b; setTimeout(function(){ aliSagen("Willkommen zurück! +"+fmt(Math.floor(b))+" € verdient! ("+Math.round(offlineMulti()*100)+"% Offline)"); },500); }
 function sound(){ if(!S.sound){ return; } try{ var c=new (window.AudioContext||window.webkitAudioContext)(); var o=c.createOscillator(); o.frequency.value=500; o.connect(c.destination); o.start(); o.stop(c.currentTime+0.07); }catch(e){} if(S.vib && navigator.vibrate){ navigator.vibrate(8); } }
 function tippen(e){ if(Date.now()<cooldownBis){ return; } var dauer=cooldownDauer(); cooldownBis=Date.now()+dauer; if(e && e.preventDefault){ e.preventDefault(); } var dw2=document.getElementById("doenerWrap"); if(dw2){ dw2.classList.add("cooldown"); setTimeout(function(){ dw2.classList.remove("cooldown"); },dauer); } var m=Date.now()<S.bonusBis?2:1; var g=proKlick()*m; S.geld+=g; S.gesamt+=g; S.klicks++; S.tagesGeldHeute+=g; questsDirty=true; var f=document.createElement("div"); f.className="float"; f.innerText="+"+fmt(Math.floor(g))+" €"; var x=200; var y=300; if(e && e.clientX){ x=e.clientX; y=e.clientY; } f.style.left=(x-20)+"px"; f.style.top=(y-20)+"px"; document.body.appendChild(f); setTimeout(function(){ f.remove(); },800); sound(); if(S.klicks==25){ setTimeout(function(){ zeigeAli25(); },100); } checkQuests(); checkStadt(); renderEinhorn(); updateTabs(); }
