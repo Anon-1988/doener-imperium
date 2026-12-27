@@ -1079,5 +1079,54 @@ if(einst){
 }
 uebersetzeSeite();
 </script>
+<script>
+// ===== PATCH 10b: Teiltexte + mehr Englisch =====
+Object.assign(WOERTER.en,{
+"Gewöhnlich":"Common","Selten":"Rare","Legendär":"Legendary","Göttlich":"Godly",
+"Anziehen":"Wear","✅ An":"✅ Worn","Fortschritt":"Progress","für Lv":"for Lv","Effektiv":"Effective",
+"Noch keine Outfits! Erreiche Istanbul für deine erste Kiste!":"No outfits yet! Reach Istanbul for your first chest!",
+"Gekauft - Nicht an":"Bought - not worn","An (+100%)":"Worn (+100%)","(Shop)":"(Shop)",
+"Verdienst":"Earnings","Gewinn":"Profit","Einnahmen":"income","pro Klick":"per click","pro Level":"per level",
+"Stände":"Stalls","Stand":"Stall","Stadt":"City","Nächste":"Next","Kiste geöffnet":"Chest opened",
+"Große Kiste":"Big Chest","Kiste":"Chest","Werbung geschaut":"Ad watched","Werbefrei":"Ad-free",
+"Willkommen zurück":"Welcome back","verdient":"earned","Neue Ausstattung":"New equipment",
+"Neues Upgrade":"New upgrade","Neuer Stand":"New stall","Jetzt":"Now","Alles":"Everything",
+"Brauchst":"You need","Schon freigeschaltet":"Already unlocked","erst ab":"unlocks in","offen":"open",
+"erreicht":"reached","Erst in der nächsten Stadt weiter":"Continue in the next city",
+"Max Level in":"Max level in","schon gekauft":"already bought","Kühlschrank":"Fridge",
+"Einhornfleisch":"Unicorn meat","auf ALLES":"on EVERYTHING","Geld":"money","heute":"today",
+"Quest fertig":"Quest done","TAGESQUEST GESCHAFFT":"DAILY QUEST DONE","STORYQUEST GESCHAFFT":"STORY QUEST DONE",
+"Belohnung":"Reward","geschafft":"done","Fertig":"Done","Kapitel":"Chapter",
+"Döner-Geselle":"Kebab Journeyman","Grill-Meister":"Grill Master","Soßen-König":"Sauce King",
+"Fleisch-Flüsterer":"Meat Whisperer","Döner-Boss":"Kebab Boss","Stadt-Legende":"City Legend",
+"Spieß-Krieger":"Skewer Warrior","Döner-Millionär":"Kebab Millionaire","Istanbul-Eroberer":"Istanbul Conqueror",
+"New York-Star":"New York Star","Einhorn-Jäger":"Unicorn Hunter","Döner-Gott":"Kebab God",
+"Legende von Frankfurt":"Legend of Frankfurt","Meister der 5 Städte":"Master of the 5 Cities",
+"Unaufhaltsam":"Unstoppable","Döner-Imperator":"Kebab Emperor","Weltmeister":"World Champion",
+"Unsterblicher Grill":"Immortal Grill","LEGENDÄRER DÖNERBESITZER":"LEGENDARY KEBAB OWNER",
+"Erreiche Berlin - 5m €!":"Reach Berlin - 5m €!","Erreiche Istanbul - 9m €!":"Reach Istanbul - 9m €!",
+"Erreiche New York - 16m €!":"Reach New York - 16m €!","Erreiche den Einhorn-Planeten!":"Reach the Unicorn Planet!",
+"1x Werbung schauen = 1x Gewöhnliches Outfit!":"Watch 1 ad = 1 common outfit!","heute)":"today)",
+"OUTFITS FREI!":"OUTFITS UNLOCKED!","Istanbul erreicht! Deine erste Kiste wartet!":"Istanbul reached! Your first chest is waiting!",
+"Shop erst nach Berlin freigeschaltet!":"Shop unlocks after Berlin!","Outfits erst ab Istanbul!":"Outfits unlock in Istanbul!",
+"Keine Große Kiste! Erst bei Prestige oder im Shop":"No big chest! Get one from prestige or the shop",
+"Glück gehabt":"Lucky you","Outfit:":"Outfit:"
+});
+uebersetze=function(txt){
+  if(sprache=="de"||!txt){ return txt; }
+  var w=WOERTER[sprache]||WOERTER.en;
+  var kern=String(txt).trim();
+  if(w[kern]){ return String(txt).replace(kern,w[kern]); }
+  var out=String(txt);
+  var schluessel=Object.keys(w).sort(function(a,b){ return b.length-a.length; });
+  for(var i=0;i<schluessel.length;i++){
+    if(out.indexOf(schluessel[i])>=0){ out=out.split(schluessel[i]).join(w[schluessel[i]]); }
+  }
+  var m=MUSTER[sprache]||MUSTER.en;
+  for(var j=0;j<m.length;j++){ out=out.replace(m[j][0],m[j][1]); }
+  return out;
+};
+uebersetzeSeite();
+</script>
 </body>
 </html>
