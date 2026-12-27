@@ -986,5 +986,98 @@ werbungFuerOutfit=function(){
 kistenBtnText();
 setInterval(kistenBtnText,2000);
 </script>
+<script>
+// ===== PATCH 10: Sprachen + Englisch =====
+var WOERTER={
+en:{
+"Wirst DU":"Will YOU","der nächste":"be the next","LEGENDÄRE":"LEGENDARY","DÖNERBESITZER?":"KEBAB OWNER?",
+"Von Frankfort am Main bis zum Einhorn-Planeten.":"From Frankfurt am Main to the Unicorn Planet.",
+"Zeig, was du kannst!":"Show what you've got!","🔥 JA, ICH WERDE ES! Los geht's!":"🔥 YES, I WILL! Let's go!",
+"⏭️ Überspringen":"⏭️ Skip","FREIGESCHALTET!":"UNLOCKED!","Super Leistung! Wir sollten paar Upgrades machen!":"Great job! We should get some upgrades!",
+"⚙️ Einstellungen":"⚙️ Settings","📳 Vibration":"📳 Vibration","🧪 Test-Modus":"🧪 Test Mode",
+"Nur zum Testen, wird vor Release entfernt.":"For testing only, removed before release.","🏙️ Nächste Stadt":"🏙️ Next City",
+"💾 Spielstand":"💾 Save Game","📤 Exportieren (Code kopieren)":"📤 Export (copy code)","📥 Importieren (Code einfügen)":"📥 Import (paste code)","🗑️ Alles löschen":"🗑️ Delete everything",
+"🌯 Döner-Imperium":"🌯 Kebab Empire",
+"👆 Verkaufe 25 Döner, um Upgrades, Quests und deine Reise zu starten!":"👆 Sell 25 kebabs to start upgrades, quests and your journey!",
+"Noch":"Still","Döner bis zum Freischalten!":"kebabs to unlock!","Tag(e) • Bonus: +":"day(s) • Bonus: +","% Einnahmen (Max +60%)":"% income (max +60%)",
+"📖 Alis Geschichte":"📖 Ali's Story","🎯 Nächste Stadt:":"🎯 Next city:",
+"📺 Gewinn x2 für 5 Min.!":"📺 Profit x2 for 5 min!","📺 5 Min Geld":"📺 5 min money","Alle Quests ansehen →":"See all quests →",
+"Hey Chef! Lass uns die Welt erobern!":"Hey boss! Let's conquer the world!","🦄 EINHORN-MODUS 3x Geld!":"🦄 UNICORN MODE 3x money!",
+"🏆 Dein Titel:":"🏆 Your title:","Döner-Lehrling":"Kebab Apprentice","Bonus: +0%":"Bonus: +0%",
+"💰 Speisekarte (werden nach Freischaltung automatisch verkauft)":"💰 Menu (sold automatically once unlocked)",
+"🥤 Getränke":"🥤 Drinks","🍟 Pommes":"🍟 Fries","🍔 Burger + Pommes":"🍔 Burger + Fries","🦄 Einhorn-Döner":"🦄 Unicorn Kebab",
+"Nicht gekauft":"Not bought","Aktiv":"Active","🔬 Ausstattung":"🔬 Equipment","🔪 Dönermesser Lv":"🔪 Kebab Knife Lv",
+"Bringt: +15% Gewinn pro Klick pro Level":"+15% profit per click per level","🤖 Der Gerät":"🤖 The Machine",
+"Döner produziert sich superschnell":"Kebabs make themselves super fast","🏪 Stände:":"🏪 Stalls:","• Multi: x":"• Multi: x",
+"Bringt: Jeder weitere Stand x2 Gewinn auf alles":"Each extra stall: x2 profit on everything","🔒 Erst ab Berlin offen":"🔒 Unlocks in Berlin",
+"🧊 Kühlschrank Lv":"🧊 Fridge Lv","Bringt +5% Offline Einnahmen pro Level • Max 30%":"+5% offline income per level • Max 30%",
+"🎯 Quests":"🎯 Quests","📅 TAGESQUESTS - Jeden Tag neu, Reset um 0:00 Uhr":"📅 DAILY QUESTS - New every day, reset at midnight",
+"📖 STORYQUESTS - Deine Reise, einmalig":"📖 STORY QUESTS - Your journey, one time","🛒 Shop - Nur Echtgeld":"🛒 Shop - Real money only",
+"🔒 Shop erst nach Berlin (Stadt 2) freigeschaltet! Noch":"🔒 Shop unlocks after Berlin (city 2)! Still","€ bis Berlin!":"€ to Berlin!",
+"📦 Kiste":"📦 Chest","👑 Große Kiste":"👑 Big Chest","🚫 Werbefrei Abo":"🚫 Ad-free subscription","4,99 € / Monat":"€4.99 / month",
+"🦄 Einhorn-Kostüm":"🦄 Unicorn Costume","Münzen:":"Coins:","| Einhorn-Kostüm:":"| Unicorn Costume:",
+"👔 Outfits - 1 Teil = 1 Outfit!":"👔 Outfits - 1 piece = 1 outfit!",
+"🔒 Outfits erst ab Istanbul (Stadt 3) freigeschaltet! In Berlin gibt es noch keine Kisten!":"🔒 Outfits unlock in Istanbul (city 3)! No chests in Berlin yet!",
+"📦 Kisten:":"📦 Chests:","• 👑 Große Kisten:":"• 👑 Big chests:","📦 Kiste öffnen (2 Outfits)":"📦 Open chest (2 outfits)",
+"👑 Große Kiste öffnen (3 Outfits!)":"👑 Open big chest (3 outfits!)","Deine Sammlung:":"Your collection:",
+"Spielen":"Play","Upgrades":"Upgrades","Outfit":"Outfit",
+"Stelle 75 Döner manuell her":"Make 75 kebabs by hand","Schau 1x Werbung":"Watch 1 ad","Schau 3x Werbung":"Watch 3 ads","Schau 5x Werbung":"Watch 5 ads",
+"Verdiene 25k € heute":"Earn 25k € today","Verkaufe 25 Döner - Werde Profi!":"Sell 25 kebabs - become a pro!",
+"Dönermesser auf lvl 10":"Kebab knife to level 10","Schalte Pommes frei - Kaufe sie!":"Unlock fries - buy them!",
+"Schalte Getränke frei - Kaufe sie!":"Unlock drinks - buy them!","Schalte Der Gerät frei - Kaufe es!":"Unlock The Machine - buy it!",
+"Kaufe deinen 2. Stand - Verdopple alles!":"Buy your 2nd stall - double everything!",
+"Schalte den Einhorn-Döner frei":"Unlock the Unicorn Kebab","Schalte Einhornfleisch frei":"Unlock unicorn meat"
+}};
+var MUSTER={
+en:[[/€\/Sek/g,"€/sec"],[/Verdienst:/g,"Earnings:"],[/Noch (.+) bis/g,"Still $1 to"],[/heute/g,"today"],
+[/Werbung/g,"ad"],[/Belohnung/g,"Reward"],[/Fertig/g,"Done"],[/geschafft/g,"completed"],[/Kapitel/g,"Chapter"]]
+};
+var sprache=localStorage.getItem("sprache")||(navigator.language||"de").slice(0,2);
+if(["de","en","tr","ru"].indexOf(sprache)<0){ sprache="en"; }
+function uebersetze(txt){
+  if(sprache=="de"||!txt){ return txt; }
+  var w=WOERTER[sprache]||WOERTER.en;
+  var kern=txt.trim();
+  if(w[kern]){ return txt.replace(kern,w[kern]); }
+  var m=MUSTER[sprache]||MUSTER.en, out=txt;
+  for(var i=0;i<m.length;i++){ out=out.replace(m[i][0],m[i][1]); }
+  return out;
+}
+var uebersetztGerade=false;
+function uebersetzeSeite(){
+  if(uebersetztGerade){ return; }
+  uebersetztGerade=true;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var knoten=[];
+  while(walker.nextNode()){ knoten.push(walker.currentNode); }
+  for(var i=0;i<knoten.length;i++){
+    var n=knoten[i];
+    if(n.parentNode && (n.parentNode.tagName=="SCRIPT"||n.parentNode.tagName=="STYLE")){ continue; }
+    if(n.__de===undefined || (sprache=="de" && n.nodeValue!=n.__de && uebersetze(n.__de)!=n.nodeValue)){ n.__de=n.nodeValue; }
+    var ziel=(sprache=="de")?n.__de:uebersetze(n.__de);
+    if(n.nodeValue!=ziel){ n.nodeValue=ziel; }
+  }
+  uebersetztGerade=false;
+}
+new MutationObserver(function(){ uebersetzeSeite(); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+var _alertAlt=window.alert, _confirmAlt=window.confirm;
+window.alert=function(t){ _alertAlt(uebersetze(String(t))); };
+window.confirm=function(t){ return _confirmAlt(uebersetze(String(t))); };
+var _aliAlt=aliSagen;
+aliSagen=function(t){ _aliAlt(uebersetze(t)); };
+// Umschalter in den Einstellungen
+var einst=document.getElementById("einstellungen");
+if(einst){
+  var div=document.createElement("div");
+  div.innerHTML='<hr><b>🌍 Sprache / Language</b><br><select id="sprachWahl" style="width:100%;padding:8px;border-radius:10px;">'
+    +'<option value="de">Deutsch</option><option value="en">English</option>'
+    +'<option value="tr">Türkçe</option><option value="ru">Русский</option></select>';
+  einst.appendChild(div);
+  var wahl=document.getElementById("sprachWahl");
+  wahl.value=sprache;
+  wahl.onchange=function(){ sprache=wahl.value; localStorage.setItem("sprache",sprache); uebersetzeSeite(); };
+}
+uebersetzeSeite();
+</script>
 </body>
 </html>
