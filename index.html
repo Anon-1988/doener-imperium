@@ -778,5 +778,33 @@ else if(rest>0){ var min=Math.floor(rest/60000); var sek=Math.floor((rest%60000)
 else { b.innerText="📺 Gewinn x2 für 5 Min.!"; } },250);
 outfitsDirty=true; renderOutfits();
 </script>
+<script>
+// ===== PATCH 2+3: Blinken, Quests, Storyquest-Ziele =====
+var _setTextAlt=setText;
+setText=function(id,txt){
+  if(id=="zielStadt" && txt=="Alle geschafft! Prestige!"){ return; }
+  _setTextAlt(id,txt);
+};
+renderQuests=function(){
+  var th="";
+  for(var ti=0;ti<S.tagesQuests.length;ti++){ var tq=S.tagesQuests[ti];
+    if(tq.fertig){ th+='<div class="q"><span>📅 '+tq.t+'</span><span>✅ Geschafft</span></div>'; }
+    else { th+='<div class="q"><span>📅 '+tq.t+'</span><span>'+fmt(Math.min(tq.fort,tq.ziel))+'/'+fmt(tq.ziel)+' • +'+fmt(tq.belohnung)+' €</span></div>'; } }
+  setHTML("questsTages",th||"Keine");
+  var sh=""; var storyOffen=false;
+  for(var si=0;si<S.storyQuests.length;si++){ var sq=S.storyQuests[si];
+    if(sq.fertig){ sh+='<div class="q"><span>📖 '+sq.t+'</span><span>✅ Geschafft</span></div>'; }
+    else { if(storyOffen){ break; } storyOffen=true;
+      sh+='<div class="q"><span>📖 '+sq.t+'</span><span>'+fmt(Math.min(sq.fort,sq.ziel))+'/'+fmt(sq.ziel)+' • +'+fmt(sq.belohnung)+' €</span></div>'; } }
+  setHTML("questsStory",sh||"Keine");
+};
+for(var qi=0;qi<S.storyQuests.length;qi++){
+  var sq2=S.storyQuests[qi];
+  if(sq2.typ=="gesamtBerlin"){ sq2.ziel=1000000; sq2.t="Erreiche Berlin - 1m €!"; }
+  if(sq2.typ=="gesamtIstanbul"){ sq2.ziel=2500000; sq2.t="Erreiche Istanbul - 2,5m €!"; }
+  if(sq2.typ=="gesamtNY"){ sq2.ziel=4500000; sq2.t="Erreiche New York - 4,5m €!"; }
+}
+checkQuests(); renderQuests(); speichern();
+</script>
 </body>
 </html>
