@@ -1156,5 +1156,40 @@ if(wahlEl && vibLabel){
 }
 uebersetzeSeite();
 </script>
-8</body>
+<script>
+// ===== PATCH 10d: Wortgrenzen + Screenshot-Texte =====
+delete WOERTER.en["von"];
+Object.assign(WOERTER.en,{
+"ALI SAGT:":"ALI SAYS:","SHOP FREI!":"SHOP UNLOCKED!","NEUE STADT":"NEW CITY","GROßE KISTE":"BIG CHEST",
+"Hey Chef! Mein Dönermesser ist nicht scharf genug. Wir haben aber genug Geld um paar Upgrades zu tätigen!":
+"Hey boss! My kebab knife isn't sharp enough. But we have enough money for some upgrades!",
+"Berlin erreicht! Jetzt kannst du im Shop einkaufen!":"Berlin reached! Now you can shop in the store!",
+"Verdiene":"Earn","Stadt:":"City:","Nur noch":"Only","und du hast es geschafft":"and you've done it",
+"Die Nacht, in der alles begann":"The Night It All Began","Das Geheimnis der Oma":"Grandma's Secret",
+"Der letzte Döner von Oma Leyla":"Grandma Leyla's Last Kebab","Der Dieb im Anzug":"The Thief in a Suit",
+"Das letzte Fragment":"The Last Fragment","Kapitel":"Chapter"
+});
+MUSTER.en.push([/Nur noch (.+?) und du hast es geschafft/g,"Only $1 and you've done it"]);
+uebersetze=function(txt){
+  if(sprache=="de"||!txt){ return txt; }
+  var w=WOERTER[sprache]||WOERTER.en;
+  var out=String(txt);
+  var m=MUSTER[sprache]||MUSTER.en;
+  for(var i=0;i<m.length;i++){ out=out.replace(m[i][0],m[i][1]); }
+  var kern=out.trim();
+  if(w[kern]){ return out.replace(kern,w[kern]); }
+  var schluessel=Object.keys(w).sort(function(a,b){ return b.length-a.length; });
+  for(var j=0;j<schluessel.length;j++){
+    var k=schluessel[j];
+    if(k.length<=3){
+      out=out.replace(new RegExp("\\b"+k+"\\b","g"),w[k]);
+    } else if(out.indexOf(k)>=0){
+      out=out.split(k).join(w[k]);
+    }
+  }
+  return out;
+};
+uebersetzeSeite();
+</script>
+</body>
 </html>
