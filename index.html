@@ -901,5 +901,48 @@ musikStart=function(){
 };
 document.addEventListener("pointerdown",musikStart);
 </script>
+<script>
+// ===== PATCH 8: Langzeit-Balancing =====
+if(S.schwellenPrestige===undefined){ S.schwellenPrestige=0; }
+kostenMulti=function(){ return Math.pow(1.45,S.schwellenPrestige); };
+prestigeMulti=function(){ return Math.pow(1.35,S.schwellenPrestige); };
+function staedteSkalieren(){
+  var basis=[0,1000000,2200000,3700000,5700000];
+  var belBasis=[0,5000,0,0,40000];
+  for(var i=0;i<STAEDTE.length;i++){
+    STAEDTE[i].bis=Math.floor(basis[i]*Math.pow(1.45,S.schwellenPrestige));
+    STAEDTE[i].belohnung=Math.floor(belBasis[i]*Math.pow(1.2,i)*Math.pow(1.2,S.schwellenPrestige)/kostenMulti());
+  }
+}
+staedteSkalieren();
+
+// Tagesquests: nur +20% pro Stadt statt x4
+neueTagesQuests=function(){
+  var q=_neueTagesAlt();
+  var faktor=Math.pow(1.2,stadtIndex())*Math.pow(1.2,S.schwellenPrestige);
+  for(var i=0;i<q.length;i++){ q[i].belohnung=Math.floor(q[i].belohnung*faktor); }
+  return q;
+};
+// Heutige Quests von x4 auf +20% korrigieren
+if(S.belohnungKorrigiertTag!=new Date().toDateString()){
+  S.belohnungKorrigiertTag=new Date().toDateString();
+  var alt=Math.pow(4,stadtIndex()), neu=Math.pow(1.2,stadtIndex());
+  if(alt>1){ for(var i8=0;i8<S.tagesQuests.length;i8++){ if(!S.tagesQuests[i8].fertig){ S.tagesQuests[i8].belohnung=Math.floor(S.tagesQuests[i8].belohnung/alt*neu); } } }
+  questsDirty=true;
+}
+
+// Beim Prestige: Schwellen für neuen Durchlauf setzen,
+// Storyquest-Belohnungen auf x1,2 statt x1,5 korrigieren
+var _prestigeAlt8=machePrestige;
+machePrestige=function(){
+  _prestigeAlt8();
+  S.schwellenPrestige=S.prestige;
+  staedteSkalieren();
+  var korrektur=Math.pow(1.2/1.5,S.prestige);
+  for(var i=0;i<S.storyQuests.length;i++){ S.storyQuests[i].belohnung=Math.floor(S.storyQuests[i].belohnung*korrektur); }
+  questsDirty=true; speichern(); renderQuests();
+};
+speichern(); renderQuests();
+</script>
 </body>
 </html>
