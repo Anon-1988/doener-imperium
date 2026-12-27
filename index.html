@@ -955,5 +955,36 @@ machePrestige=function(){
 };
 speichern(); renderQuests();
 </script>
+<script>
+// ===== PATCH 9: Kisten-Werbung hart auf 3x/Tag =====
+function kistenWerbungStand(){
+  var heute=new Date().toDateString();
+  if(localStorage.getItem("kistenWerbungTag")!=heute){
+    localStorage.setItem("kistenWerbungTag",heute);
+    localStorage.setItem("kistenWerbungAnzahl","0");
+  }
+  return parseInt(localStorage.getItem("kistenWerbungAnzahl")||"0");
+}
+function kistenBtnText(){
+  var btn=document.querySelector('button[onclick="werbungFuerOutfit()"]');
+  if(btn){ btn.innerText="📺 1x Werbung schauen = 1x Gewöhnliches Outfit! ("+kistenWerbungStand()+"/3 heute)"; }
+}
+var _kistenAlt9=werbungFuerOutfit;
+werbungFuerOutfit=function(){
+  if(kistenWerbungStand()>=3){
+    alert("📺 Heute schon 3x Werbung für Outfits geschaut! Morgen ab 0:00 Uhr wieder.");
+    return;
+  }
+  var vorher=S.werbungGeschaut;
+  var gratisVorher=S.letzterOutfitGratisTag;
+  _kistenAlt9();
+  if(S.werbungGeschaut>vorher || S.letzterOutfitGratisTag!=gratisVorher){
+    localStorage.setItem("kistenWerbungAnzahl",String(kistenWerbungStand()+1));
+  }
+  kistenBtnText();
+};
+kistenBtnText();
+setInterval(kistenBtnText,2000);
+</script>
 </body>
 </html>
