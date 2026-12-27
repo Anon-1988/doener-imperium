@@ -742,7 +742,7 @@ setInterval(function(){
       if(reihe){ reihe.style.display=speiseFreigeschaltet(w)?"flex":"none"; }
     }
   }
-  document.body.classList.toggle("hatUpdate",hatAutoGeldUpdate());
+  document.documentElement.classList.toggle("hatUpdate",hatAutoGeldUpdate());
 },100);
 </script>
 <script>
