@@ -1191,5 +1191,16 @@ uebersetze=function(txt){
 };
 uebersetzeSeite();
 </script>
+<script>
+// ===== PATCH 10e: Alte Muster entfernen =====
+MUSTER.en=MUSTER.en.filter(function(m){
+  return !/geschafft|heute|Werbung|Belohnung|Fertig|Kapitel/.test(m[0].source);
+});
+Object.assign(WOERTER.en,{
+"EINHORN-PLANET":"UNICORN PLANET","DURCHGESPIELT":"COMPLETED","geschafft":"done it",
+"und du hast es geschafft":"and you've done it","Nur noch":"Only"
+});
+uebersetzeSeite();
+</script>
 </body>
 </html>
