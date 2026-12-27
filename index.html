@@ -1128,5 +1128,33 @@ uebersetze=function(txt){
 };
 uebersetzeSeite();
 </script>
-</body>
+<script>
+// ===== PATCH 10c: Resttexte + Sprachwahl-Position =====
+Object.assign(WOERTER.en,{
+"NEUE STADT":"NEW CITY","Einhorn-Planet":"Unicorn Planet","Einhorn-Planeten":"Unicorn Planet",
+"bis":"to","Stadt:":"City:","Nächste Stadt":"Next city","Ziel":"Goal","von":"of",
+"ALLE STÄDTE GESCHAFFT":"ALL CITIES DONE","Neuer Titel":"New title","Alles":"Everything",
+"teurer":"more expensive","Einnahmen":"income","Große Kiste (3 Outfits)":"Big Chest (3 outfits)",
+"Öffne sie im Outfit-Tab":"Open it in the Outfit tab","PRESTIGE!":"PRESTIGE!",
+"WIR HABEN ES GESCHAFFT":"WE DID IT","Dein Titel":"Your title","Bonus":"Bonus"
+});
+var _uebersetzeAlt10c=uebersetze;
+uebersetze=function(txt){
+  if(sprache=="de"||!txt){ return txt; }
+  var m=MUSTER[sprache]||MUSTER.en, out=String(txt);
+  for(var i=0;i<m.length;i++){ out=out.replace(m[i][0],m[i][1]); }
+  return _uebersetzeAlt10c(out);
+};
+// Sprachauswahl direkt unter Vibration verschieben
+var wahlEl=document.getElementById("sprachWahl");
+var vibLabel=document.getElementById("vibAn");
+if(wahlEl && vibLabel){
+  var block=wahlEl.parentNode;
+  var hr=block.querySelector("hr"); if(hr){ hr.remove(); }
+  var label=vibLabel.parentNode;
+  label.parentNode.insertBefore(block,label.nextSibling);
+}
+uebersetzeSeite();
+</script>
+8</body>
 </html>
