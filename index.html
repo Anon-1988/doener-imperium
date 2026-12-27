@@ -806,5 +806,17 @@ for(var qi=0;qi<S.storyQuests.length;qi++){
 }
 checkQuests(); renderQuests(); speichern();
 </script>
+<script>
+// ===== PATCH 4: Einhornfleisch-Quest =====
+setInterval(function(){
+  for(var i=0;i<S.storyQuests.length;i++){
+    if(S.storyQuests[i].typ=="einhorn"){
+      S.storyQuests[i].t="Schalte Einhornfleisch frei";
+      if(S.einhornfleisch){ S.storyQuests[i].fort=1; }
+    }
+  }
+},500);
+checkQuests(); renderQuests();
+</script>
 </body>
 </html>
