@@ -1248,5 +1248,17 @@ WOERTER.ru={
 "Gewöhnlich":"Обычный","Selten":"Редкий","Legendär":"Легендарный","Göttlich":"Божественный",
 "Anziehen":"Надеть","✅ An":"✅ Надето","Fortschritt":"Прогресс","für Lv":"до ур.","Effektiv":"Эффективно",
 "Noch keine Outfits! Erreiche Istanbul für deine erste Kiste!":"Нарядов пока нет! Доберись до Стамбула
-  </body>
+<script>
+// ===== PATCH 11b: Sprachwechsel sauber =====
+uebersetztGerade=false;
+var wahl11=document.getElementById("sprachWahl");
+if(wahl11){
+  wahl11.onchange=function(){
+    localStorage.setItem("sprache",wahl11.value);
+    location.reload();
+  };
+}
+uebersetzeSeite();
+</script>
+</body>
 </html>
