@@ -901,6 +901,17 @@ musikStart=function(){
 };
 document.addEventListener("pointerdown",musikStart);
 </script>
+  <script>
+// ===== PATCH 6b: Alte Musik wirklich stoppen =====
+var grooveLaeuft=false;
+document.addEventListener("pointerdown",function(){
+  if(grooveLaeuft){ return; }
+  if(musikTimer){ clearInterval(musikTimer); musikTimer=null; }
+  musikSchritt=0;
+  musikStart();
+  if(musikTimer){ grooveLaeuft=true; }
+});
+  </script>
 <script>
 // ===== PATCH 8: Langzeit-Balancing =====
 if(S.schwellenPrestige===undefined){ S.schwellenPrestige=0; }
