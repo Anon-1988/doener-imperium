@@ -818,5 +818,38 @@ setInterval(function(){
 },500);
 checkQuests(); renderQuests();
 </script>
+<script>
+// ===== PATCH 5: Vibration respektiert Einstellung + Musik =====
+if(navigator.vibrate){
+  var _vibAlt=navigator.vibrate.bind(navigator);
+  navigator.vibrate=function(p){ if(S && S.vib){ return _vibAlt(p); } return false; };
+}
+var musikCtx=null, musikSchritt=0, musikTimer=null;
+var MELODIE=[293.66,0,311.13,370,392,0,370,311.13,293.66,0,440,392,370,0,311.13,293.66];
+var BASS=[146.83,0,0,0,174.61,0,0,0,130.81,0,0,0,146.83,0,0,0];
+function musikTon(freq,dauer,laut,typ){
+  if(!freq){ return; }
+  var o=musikCtx.createOscillator(), g=musikCtx.createGain();
+  o.type=typ; o.frequency.value=freq;
+  g.gain.setValueAtTime(laut,musikCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,musikCtx.currentTime+dauer);
+  o.connect(g); g.connect(musikCtx.destination);
+  o.start(); o.stop(musikCtx.currentTime+dauer);
+}
+function musikStart(){
+  if(musikTimer || !S.sound){ return; }
+  try{
+    if(!musikCtx){ musikCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+    if(musikCtx.state=="suspended"){ musikCtx.resume(); }
+    musikTimer=setInterval(function(){
+      if(!S.sound){ return; }
+      musikTon(MELODIE[musikSchritt%16],0.28,0.045,"triangle");
+      musikTon(BASS[musikSchritt%16],0.5,0.06,"sine");
+      musikSchritt++;
+    },300);
+  }catch(e){}
+}
+document.addEventListener("pointerdown",musikStart);
+</script>
 </body>
 </html>
