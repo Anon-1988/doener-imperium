@@ -493,7 +493,7 @@ var rest=Math.max(0,S.bonusBis-Date.now());
 setText("werbungTimer","");
 var af=document.getElementById("adFloat"); if(af){ af.style.display=S.werbefrei?"none":"flex"; }
 var af2=document.getElementById("adFloat2"); if(af2){ af2.style.display="flex"; }
-setText("adFloatInfo",rest>0?"• "+Math.floor(rest/60000)+" Min":"");
+setText("adFloatInfo",rest>0?" x2 Noch "+Math.ceil(rest/60000)+" Min.":"");
 setText("adFloat2Info","• +"+fmt(Math.floor(proSek()*300))+" €");
 var cdRest=Math.max(0,cooldownBis-Date.now());
 var cb=document.getElementById("cooldownBar"); if(cb){ cb.style.width=(100 - cdRest/cooldownDauer()*100)+"%"; }
