@@ -257,8 +257,8 @@ var outfitFrei=frei && outfitFreigeschaltet();
 if(frei && !lastFrei && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); var btns=["btn-upgrades","btn-quests"]; for(var i=0;i<btns.length;i++){ var b=document.getElementById(btns[i]); if(b){ b.classList.add("frischFrei"); setTimeout((function(bb){ return function(){ bb.classList.remove("frischFrei"); }; })(b),2000); } } },150); }
 if(shopFrei && !lastShopFrei && S.durchspiele<1 && S.klicks>=25 && stadtIndex()>=1 && S.gesamt>0){ setTimeout(function(){ zeigeUnlock("SHOP FREI!","Berlin erreicht! Jetzt kannst du im Shop einkaufen!","🛒 💥"); var b2=document.getElementById("btn-shop"); if(b2){ b2.classList.add("frischFrei"); setTimeout(function(){ b2.classList.remove("frischFrei"); },2000); } },150); }
 if(outfitFrei && !lastOutfitFrei && S.durchspiele<1 && S.klicks>=25 && stadtIndex()>=2){ setTimeout(function(){ zeigeUnlock("OUTFITS FREI!","Istanbul erreicht! Deine erste Kiste wartet!","👔 💥"); var b3=document.getElementById("btn-outfit"); if(b3){ b3.classList.add("frischFrei"); setTimeout(function(){ b3.classList.remove("frischFrei"); },2000); } },150); }
+if(S.klicks==lastKlicks && S.prestige==lastPrestige && frei==lastFrei && shopFrei==lastShopFrei && outfitFrei==lastOutfitFrei){ return; }
 lastFrei=frei; lastShopFrei=shopFrei; lastOutfitFrei=outfitFrei;
-if(S.klicks==lastKlicks && S.prestige==lastPrestige && frei==lastFrei){ return; }
 lastKlicks=S.klicks; lastPrestige=S.prestige;
 setHTML("btn-upgrades",frei?"⬆️<br>Upgrades":"🔒<br>Upgrades");
 setHTML("btn-quests",frei?"🎯<br>Quests":"🔒<br>Quests");
@@ -1800,6 +1800,33 @@ schlossPos.set(el,r.left);
 if(alt!==undefined&&Math.abs(r.left-alt)>1)el.textContent="👕";
 }});
 },100);
+</script>
+<script>
+/* Goldener Koffer + Schleifen-Bonus */
+function schleifenMulti(){ return 1+Math.min(10,(S?S.durchspiele:0)*0.05); }
+var _pk2=proKlick; proKlick=function(){ return _pk2()*schleifenMulti(); };
+var _ps2=proSek; proSek=function(){ return _ps2()*schleifenMulti(); };
+var _ss2=speisekarteSek; speisekarteSek=function(w){ return _ss2(w)*schleifenMulti(); };
+
+function kofferZeigen(){
+  if(!S || proSek()<=0){ kofferPlanen(); return; }
+  var k=document.createElement("div");
+  k.textContent="🧳";
+  k.style.cssText="position:fixed;z-index:9999;font-size:56px;cursor:pointer;left:"+(10+Math.random()*70)+"vw;top:"+(15+Math.random()*55)+"vh;filter:drop-shadow(0 0 12px gold);";
+  document.body.appendChild(k);
+  var weg=setTimeout(function(){ k.remove(); kofferPlanen(); },8000);
+  k.onclick=function(){
+    clearTimeout(weg);
+    var betrag=Math.floor(Math.max(proSek()*60, proKlick()*20));
+    S.geld+=betrag; S.gesamt+=betrag;
+    k.textContent="+"+fmt(betrag)+" €";
+    k.style.fontSize="28px"; k.style.fontWeight="800"; k.style.color="#b8860b";
+    setTimeout(function(){ k.remove(); kofferPlanen(); },1200);
+    speichern();
+  };
+}
+function kofferPlanen(){ setTimeout(kofferZeigen, 120000+Math.random()*120000); }
+kofferPlanen();
 </script>
 </body>
 </html>
