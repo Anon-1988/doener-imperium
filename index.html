@@ -1483,5 +1483,35 @@ return _confirm(t);
 };
 }
 </script>
+<script>
+/* Patch 12g: Türkisch komplett */
+if(sprache==="tr"){
+var ERSETZE=[
+[/KAPITEL (\d+)/g,"BÖLÜM $1"],
+[/Nächste Şehir:/g,"Sonraki Şehir:"],
+[/Nur noch ([\d.,]+[km]?) € und du hast es geschafft!/g,"Sadece $1 € kaldı, başarmak üzeresin!"],
+[/TAGESQUESTS - Jeden Tag neu, Reset um 0:00 Uhr/g,"GÜNLÜK GÖREVLER - Her gün yeni, sıfırlama 00:00"],
+[/Stelle (\d+) Döner manuell her/g,"$1 döneri elle hazırla"],
+[/Schau (\d+)x Werbung/g,"$1x reklam izle"],
+[/STORYQUESTS - Deine Reise, einmalig/g,"HİKAYE GÖREVLERİ - Yolculuğun, tek seferlik"],
+[/Dönermesser auf lvl (\d+)/g,"Döner bıçağını $1. seviyeye getir"],
+[/Geschafft/g,"Tamamlandı"],
+[/WIR HABEN ES GESCHAFFT!/g,"BAŞARDIK!"],
+[/PRESTIGE \+ GROßE KISTE!/g,"PRESTİJ + BÜYÜK SANDIK!"],
+[/OUTFITS FREI!/g,"KIYAFETLER AÇILDI!"],
+[/Istanbul erreicht! Deine erste Kiste wartet!/g,"İstanbul'a ulaştın! İlk sandığın seni bekliyor!"],
+[/Jetzt kannst du im Mağaza einkaufen!/g,"Artık mağazadan alışveriş yapabilirsin!"],
+[/Wir haben aber genug Geld um paar Yükseltmeler zu tätigen!/g,"Ama birkaç yükseltme yapacak kadar paramız var!"],
+[/Einhorn-Planet/g,"Tek Boynuzlu At Gezegeni"]
+];
+setInterval(function(){
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var n;while(n=w.nextNode()){
+var t=n.nodeValue,o=t;
+ERSETZE.forEach(function(r){t=t.replace(r[0],r[1]);});
+if(t!==o)n.nodeValue=t;
+}},500);
+}
+</script>
 </body>
 </html>
