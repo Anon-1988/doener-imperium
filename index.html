@@ -1787,5 +1787,19 @@ if(r.top>window.innerHeight*0.8&&(anim!=="none"||animP!=="none"))el.textContent=
 }});
 },200);
 </script>
+<script>
+/* Patch 12w: Schloss-Bewegung messen */
+var schlossPos=new WeakMap();
+setInterval(function(){
+document.querySelectorAll("*").forEach(function(el){
+if(el.textContent.indexOf("🔒")>-1&&el.textContent.trim().length<5){
+var r=el.getBoundingClientRect();
+if(r.top<window.innerHeight*0.8)return;
+var alt=schlossPos.get(el);
+schlossPos.set(el,r.left);
+if(alt!==undefined&&Math.abs(r.left-alt)>1)el.textContent="👕";
+}});
+},100);
+</script>
 </body>
 </html>
