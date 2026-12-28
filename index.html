@@ -1754,5 +1754,19 @@ while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.
 }});
 },200);
 </script>
+<script>
+/* Patch 12t: Wackel-Schloss */
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Giyilen|Getragen|Worn|Надето/.test(txt))localStorage.setItem("patchOutfitsOffen","1");
+document.querySelectorAll("*").forEach(function(el){
+if(el.textContent.trim()==="🔒"){
+var r=el.getBoundingClientRect();
+var unten=r.top>window.innerHeight*0.8;
+var wackelt=/wackel|shake|unlock|frei/i.test(el.className+" "+(el.parentElement?el.parentElement.className:""));
+if(unten&&(wackelt||localStorage.getItem("patchOutfitsOffen")==="1"))el.textContent="👕";
+}});
+},200);
+</script>
 </body>
 </html>
