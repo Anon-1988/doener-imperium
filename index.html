@@ -1706,5 +1706,18 @@ Object.assign(WOERTER.ru,{
 });
 try{uebersetzeSeite();}catch(e){}
 </script>
+<script>
+/* Patch 12q: Kisten-Schloss */
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Normale Kiste|Normal Chest|Обычный сундук|Normal Sandık/.test(txt))localStorage.setItem("patchKistenOffen","1");
+if(localStorage.getItem("patchKistenOffen")!=="1")return;
+document.querySelectorAll("button,div,a").forEach(function(el){
+if(/Kiste|Chest|Сундук|Sandık/.test(el.textContent)&&el.textContent.length<30){
+var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.replace("🔒","");}
+}});
+},500);
+</script>
 </body>
 </html>
