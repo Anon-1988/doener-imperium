@@ -1420,5 +1420,22 @@ Object.assign(WOERTER.tr,{
 });
 if(sprache==="tr")uebersetzeSeite();
 </script>
+<script>
+/* Patch 12c: Türkisch bereinigt */
+["Nacht","Tag","Laden","Dorf","Wald","Berg","Meer","Freund","Hilfe","Gefahr","Sieg","Niederlage","Geheimnis","Abenteuer","Tür","Schlüssel","Truhe","Schatz","Ziel","Start","Öffnen","Name","Zeit","Leben","Punkte","Münzen"].forEach(function(k){delete WOERTER.tr[k];});
+Object.assign(WOERTER.tr,{
+"Noch 25 Döner bis zum Freischalten!":"Açılmasına 25 döner kaldı!",
+"KAPITEL":"BÖLÜM",
+"Quest":"Görev",
+"TAGESQUEST GESCHAFFT!":"GÜNLÜK GÖREV TAMAMLANDI!",
+"Verdiene":"Kazan",
+"€ heute":"€ bugün",
+"SHOP FREI!":"MAĞAZA AÇILDI!",
+"Berlin erreicht! Jetzt kannst du im Mağaza einkaufen!":"Berlin'e ulaştın! Artık mağazadan alışveriş yapabilirsin!",
+"ALI SAGT:":"ALİ DİYOR:",
+"Hey Chef! Mein Dönermesser ist nicht scharf genug. Wir haben aber genug Geld um paar Yükseltmeler zu tätigen!":"Hey şef! Döner bıçağım yeterince keskin değil. Ama birkaç yükseltme yapacak kadar paramız var!"
+});
+if(sprache==="tr")uebersetzeSeite();
+</script>
 </body>
 </html>
