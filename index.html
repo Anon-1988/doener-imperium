@@ -1467,5 +1467,21 @@ Object.assign(WOERTER.tr,{
 });
 if(sprache==="tr")uebersetzeSeite();
 </script>
+<script>
+/* Patch 12f: Türkisch dynamisch */
+if(sprache==="tr"){
+setInterval(function(){
+document.querySelectorAll("*").forEach(function(el){
+if(el.children.length===0&&/Noch \d+ Döner bis zum Freischalten!/.test(el.textContent)){
+el.textContent=el.textContent.replace(/Noch (\d+) Döner bis zum Freischalten!/,"Açılmasına $1 döner kaldı!");
+}});
+},500);
+var _confirm=window.confirm;
+window.confirm=function(t){
+t=String(t).replace(/Gewinn x2 für \+(\d+) Min!/,"+$1 dk boyunca kazanç x2!");
+return _confirm(t);
+};
+}
+</script>
 </body>
 </html>
