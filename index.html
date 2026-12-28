@@ -1401,5 +1401,24 @@ WOERTER.tr={
 };
 if(sprache==="tr")uebersetzeSeite();
 </script>
+<script>
+/* Patch 12b: Türkisch korrigiert */
+delete WOERTER.tr["Reise"];
+delete WOERTER.tr["Quest"];
+delete WOERTER.tr["Stadt"];
+Object.assign(WOERTER.tr,{
+"Döner-Imperium":"Döner İmparatorluğu",
+"Upgrades":"Yükseltmeler",
+"Quests":"Görevler",
+"Shop":"Mağaza",
+"Outfit":"Kıyafet",
+"Verkaufe 25 Döner, um Upgrades, Quests und deine Reise zu starten!":"Yükseltmeleri, görevleri ve yolculuğunu başlatmak için 25 döner sat!",
+"Noch 25 Döner bis zum Freischalten!":"Açılmasına 25 döner kaldı!",
+"Hey Chef! Lass uns die Welt erobern!":"Hey şef! Dünyayı fethedelim!",
+"Stadt:":"Şehir:",
+"Gewinn x2 für 5 Min.!":"5 dk boyunca kazanç x2!"
+});
+if(sprache==="tr")uebersetzeSeite();
+</script>
 </body>
 </html>
