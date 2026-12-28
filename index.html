@@ -1719,5 +1719,27 @@ while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.
 }});
 },500);
 </script>
+<script>
+/* Patch 12r: Werbung ohne Abfrage */
+var _conf=window.confirm;
+window.confirm=function(t){
+if(/Werbung|Gewinn|Kiste|Cooldown|Auto-Einkommen/.test(String(t)))return true;
+return _conf(t);
+};
+Object.assign(WOERTER.en,{"Werbung":"ad","schauen":"watch","sofort":"instantly","Minuten":"minutes","Auto-Einkommen":"auto income","Danach":"Then","Offline":"Offline","Einnahmen":"earnings","verdient":"earned","während":"while","deiner":"you were","Abwesenheit":"away","Willkommen":"Welcome","zurück":"back"});
+Object.assign(WOERTER.ru,{"Werbung":"рекламу","schauen":"смотреть","sofort":"сразу","Minuten":"минут","Auto-Einkommen":"автодохода","Danach":"Потом","Offline":"Офлайн","Einnahmen":"доход","verdient":"заработал","während":"пока","deiner":"тебя","Abwesenheit":"не было","Willkommen":"С","zurück":"возвращением"});
+Object.assign(WOERTER.tr,{"Werbung":"reklam","schauen":"izle","sofort":"hemen","Minuten":"dakika","Auto-Einkommen":"otomatik gelir","Danach":"Sonra","Offline":"Çevrimdışı","Einnahmen":"kazanç","verdient":"kazandın","während":"sen","deiner":"yokken","Abwesenheit":"","Willkommen":"Tekrar","zurück":"hoş geldin"});
+try{uebersetzeSeite();}catch(e){}
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Kiste|Chest|Сундук|Sandık/.test(txt)&&/öffnen|open|открыть|aç/.test(txt))localStorage.setItem("patchKistenOffen","1");
+if(localStorage.getItem("patchKistenOffen")!=="1")return;
+document.querySelectorAll("button,div,a,span").forEach(function(el){
+if(/Kiste|Chest|Сундук|Sandık/.test(el.textContent)&&el.textContent.length<60){
+var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.replace(/🔒/g,"");}
+}});
+},300);
+</script>
 </body>
 </html>
