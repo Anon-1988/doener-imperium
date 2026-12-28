@@ -1674,5 +1674,18 @@ while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.
 }});
 },500);
 </script>
+<script>
+/* Patch 12o: Alle Sprachen */
+Object.assign(WOERTER.en,{
+"öffnen":"open","öffnen!":"open!","Getragen":"Worn","Kopf":"Head","Körper":"Body","Hände":"Hands","Füße":"Feet","Kette":"Necklace","leer":"empty","Gesamt-Bonus":"Total bonus","gleiche":"same","nichts":"nothing","für":"for","diesen":"this","Slot.":"slot."
+});
+Object.assign(WOERTER.ru,{
+"öffnen":"открыть","öffnen!":"открыть!","Getragen":"Надето","Kopf":"Голова","Körper":"Тело","Hände":"Руки","Füße":"Ноги","Kette":"Цепочка","leer":"пусто","Gesamt-Bonus":"Общий бонус","gleiche":"одинаковой","nichts":"ничего","für":"для","diesen":"этого","Slot.":"слота."
+});
+Object.assign(WOERTER.tr,{
+"öffnen":"aç","Teil":"parça","erst":"ancak","ab":"","Stadt":"Şehir","freigeschaltet!":"açılır!","In":"","gibt":"yok","es":"","keine":"","schauen":"izle","Gewöhnliches":"Sıradan","heute":"bugün","noch":"hâlâ","und":"ve","du":"başarmak","hast":"üzeresin!","es":"", "geschafft!":""
+});
+try{uebersetzeSeite();}catch(e){}
+</script>
 </body>
 </html>
