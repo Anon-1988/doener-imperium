@@ -1640,5 +1640,39 @@ Object.assign(WOERTER.tr,{
 });
 try{uebersetzeSeite();}catch(e){}
 </script>
+<script>
+/* Patch 12m: Schlösser */
+Object.assign(WOERTER.tr,{
+"Erreiche":"Açmak için","freizuschalten.":"ulaş."
+});
+try{uebersetzeSeite();}catch(e){}
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Giyilen|Getragen/.test(txt))localStorage.setItem("patchOutfitsOffen","1");
+if(localStorage.getItem("patchOutfitsOffen")==="1"){
+document.querySelectorAll("button,div").forEach(function(el){
+if(/Kıyafetler|Outfits/.test(el.textContent)&&el.textContent.length<30){
+el.querySelectorAll("*").forEach(function(k){
+if(k.textContent.trim()==="🔒")k.style.display="none";
+});
+}});
+}
+},500);
+</script>
+<script>
+/* Patch 12n: Schloss + Henüz */
+Object.assign(WOERTER.tr,{"Noch":"Henüz"});
+try{uebersetzeSeite();}catch(e){}
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Giyilen|Getragen/.test(txt))localStorage.setItem("patchOutfitsOffen","1");
+if(localStorage.getItem("patchOutfitsOffen")!=="1")return;
+document.querySelectorAll("button,div,a").forEach(function(el){
+if(/Kıyafet|Outfit/.test(el.textContent)&&el.textContent.length<30){
+var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.replace("🔒","");}
+}});
+},500);
+</script>
 </body>
 </html>
