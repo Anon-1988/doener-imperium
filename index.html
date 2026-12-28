@@ -1543,5 +1543,18 @@ ERSETZE2.forEach(function(r){t=t.replace(r[0],r[1]);});
 if(t!==o)n.nodeValue=t;
 }},500);
 </script>
+<script>
+/* Patch 12i: Türkisch Erkennung */
+setInterval(function(){
+var txt=document.body?document.body.innerText:"";
+var tr=/Atla|Mağaza|Görev|Yükseltmeler/.test(txt)||Object.values(localStorage).some(function(v){return v==="tr"||v.indexOf('"tr"')>-1;});
+if(!tr)return;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var n;while(n=w.nextNode()){
+var t=n.nodeValue,o=t;
+ERSETZE2.forEach(function(r){t=t.replace(r[0],r[1]);});
+if(t!==o)n.nodeValue=t;
+}},500);
+</script>
 </body>
 </html>
