@@ -1775,5 +1775,17 @@ var txt=document.body.innerText||"";
 if(!/Giyilen|Getragen|Worn|Надето/.test(txt))localStorage.removeItem("patchOutfitsOffen");
 },200);
 </script>
+<script>
+/* Patch 12v: Bewegtes Schloss */
+setInterval(function(){
+document.querySelectorAll("*").forEach(function(el){
+if(el.textContent.trim()==="🔒"){
+var r=el.getBoundingClientRect();
+var anim=getComputedStyle(el).animationName;
+var animP=el.parentElement?getComputedStyle(el.parentElement).animationName:"none";
+if(r.top>window.innerHeight*0.8&&(anim!=="none"||animP!=="none"))el.textContent="👕";
+}});
+},200);
+</script>
 </body>
 </html>
