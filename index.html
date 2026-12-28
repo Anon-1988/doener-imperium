@@ -1741,5 +1741,18 @@ while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.
 }});
 },300);
 </script>
+<script>
+/* Patch 12s: Outfit-Schloss alle Sprachen */
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(/Giyilen|Getragen|Worn|Надето/.test(txt))localStorage.setItem("patchOutfitsOffen","1");
+if(localStorage.getItem("patchOutfitsOffen")!=="1")return;
+document.querySelectorAll("*").forEach(function(el){
+if(el.children.length<4&&/Outfit|Kıyafet/.test(el.textContent)&&el.textContent.length<30){
+var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(n.nodeValue.indexOf("🔒")>-1)n.nodeValue=n.nodeValue.replace(/🔒/g,"👕");}
+}});
+},200);
+</script>
 </body>
 </html>
