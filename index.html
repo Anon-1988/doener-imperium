@@ -1768,5 +1768,12 @@ if(unten&&(wackelt||localStorage.getItem("patchOutfitsOffen")==="1"))el.textCont
 }});
 },200);
 </script>
+<script>
+/* Patch 12u: Merker zurücksetzen */
+setInterval(function(){
+var txt=document.body.innerText||"";
+if(!/Giyilen|Getragen|Worn|Надето/.test(txt))localStorage.removeItem("patchOutfitsOffen");
+},200);
+</script>
 </body>
 </html>
