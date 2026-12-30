@@ -239,7 +239,7 @@ function darfTab(name){ if(name=="spielen"){ return true; } if(name=="shop"){ re
 function zeigeTab(name){
 if(name=="shop" && !shopFreigeschaltet()){ alert("Shop erst nach Berlin freigeschaltet! Noch "+fmt(Math.max(0,5000000-Math.floor(S.gesamt)))+" € bis Berlin!"); return; }
 if(name=="outfit" && !outfitFreigeschaltet()){ alert("Outfits erst ab Istanbul (Stadt 3) freigeschaltet! In Berlin gibt es noch keine Kisten!"); return; }
-if(!darfTab(name)){ alert("Noch gesperrt! Verkaufe erst 20 Döner! Noch " + Math.max(0,25-S.klicks) + " fehlen."); return; }
+if(!darfTab(name)){ alert("Noch gesperrt! Verkaufe erst 20 Döner! Noch " + Math.max(0,20-S.klicks) + " fehlen."); return; }
 var a=document.querySelectorAll(".tabSeite"); for(var i=0;i<a.length;i++){ a[i].classList.remove("aktiv"); }
 var b=document.querySelectorAll(".tabBtn"); for(var i2=0;i2<b.length;i2++){ b[i2].classList.remove("aktiv"); }
 var el=document.getElementById("tab-"+name); if(el){ el.classList.add("aktiv"); }
