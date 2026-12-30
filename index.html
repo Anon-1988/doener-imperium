@@ -1921,5 +1921,35 @@ setInterval(function(){
 },1000);
 })();
 </script>
+<script>
+// Patch 13b: Ali-Texte Lahmacun und Burger
+(function(){
+if(!window.ALI_T)return;
+window.ALI_T.lahmacun1=["Lahmacun! Dünn wie Papier, aber der Geschmack ist ein ganzes Buch!","Lahmacun! Thin as paper, but the taste is a whole book!","Lahmacun! Kağıt gibi ince, ama tadı koca bir kitap!","Лахмаджун! Тонкий как бумага, а вкус как целая книга!"];
+window.ALI_T.burger1=["Burger?! Chef, wir sind ein Dönerstand! ...Okay, er verkauft sich gut. Weitermachen!","Burger?! Boss, we are a döner stand! ...Okay, it sells well. Keep going!","Burger mi?! Şef, biz döner tezgahıyız! ...Tamam, iyi satıyor. Devam!","Бургер?! Шеф, мы же дёнерная! ...Ладно, продаётся хорошо. Продолжаем!"];
+if(!S.aliTexte3)S.aliTexte3={};
+var queue=[],offen=false;
+function idx(){var m={de:0,en:1,tr:2,ru:3};try{return m[sprache]||0;}catch(e){return 0;}}
+function zeige(){
+ if(offen||!queue.length)return;offen=true;
+ var key=queue.shift();
+ var ok=["Verstanden, Ali!","Got it, Ali!","Anlaşıldı, Ali!","Понял, Али!"][idx()];
+ var d=document.createElement("div");
+ d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
+ d.innerHTML='<div style="background:#fff;border-radius:20px;padding:20px;max-width:340px;text-align:center;border:3px solid #ffd6e8"><div style="font-size:44px">🧑‍🍳</div><b style="font-size:17px">Ali</b><p style="font-size:15px;font-weight:700;color:#444">'+window.ALI_T[key][idx()]+'</p><button style="background:#d9f9d4;color:#1a5c2a;border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px;width:100%">'+ok+'</button></div>';
+ d.querySelector("button").onclick=function(){d.remove();offen=false;zeige();};
+ document.body.appendChild(d);
+}
+setInterval(function(){
+ try{
+  var bed={
+   lahmacun1:S.lahmacun&&S.lahmacun.lvl>=1,
+   burger1:S.burger&&S.burger.lvl>=1
+  };
+  for(var k in bed)if(bed[k]&&!S.aliTexte3[k]){S.aliTexte3[k]=1;queue.push(k);zeige();if(window.speichern)speichern();}
+ }catch(e){}
+},1000);
+})();
+</script>
 </body>
 </html>
