@@ -232,7 +232,7 @@ document.documentElement.style.overflow=""; document.body.style.overflow="";
 storyOffen=false;
 if(storyPrestigeNachher){ storyPrestigeNachher=false; setTimeout(function(){ alert("ALLE STÄDTE GESCHAFFT! PRESTIGE! Neuer Titel! Alles +30% teurer, +20% Einnahmen! Belohnung: 1x Große Kiste (3 Outfits)!"); machePrestige(); },300); }
 }
-function allesFreigeschaltet(){ return S && (S.durchspiele>=1 || S.klicks >= 25); }
+function allesFreigeschaltet(){ return S && (S.durchspiele>=1 || S.klicks >= 20); }
 function shopFreigeschaltet(){ return S && (S.durchspiele>=1 || stadtIndex()>=1); }
 function outfitFreigeschaltet(){ return S && (S.durchspiele>=1 || stadtIndex()>=2); }
 function darfTab(name){ if(name=="spielen"){ return true; } if(name=="shop"){ return allesFreigeschaltet() && shopFreigeschaltet(); } if(name=="outfit"){ return allesFreigeschaltet() && outfitFreigeschaltet(); } return allesFreigeschaltet(); }
