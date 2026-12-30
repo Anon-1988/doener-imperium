@@ -1820,5 +1820,37 @@ Object.assign(WOERTER.ru,{
 "Geschafft":"Готово"});
 try{uebersetzeSeite();}catch(e){}
 </script>
+<script>
+// Patch: Offline, Städte, 20 Döner
+offlineMulti=function(){ return 0.30; };
+
+var STAEDTE_BASIS=[0,1000000,2400000,4200000,6400000];
+for(var i=0;i<STAEDTE.length;i++){
+  STAEDTE[i].bis=Math.floor(STAEDTE_BASIS[i]*Math.pow(1.45,S.schwellenPrestige||0));
+}
+PRESTIGE_ZIEL=Math.floor(9000000*Math.pow(1.45,S.schwellenPrestige||0));
+
+window.addEventListener("pagehide",speichern);
+window.addEventListener("beforeunload",speichern);
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden") speichern();
+});
+
+// Kühlschrank-Text in allen Sprachen
+var kuehlTexte={
+  de:"Bringt +0,5 Std. Offline-Zeit pro Level • Basis 8 Std., Max 10,5 Std.",
+  en:"Adds +0.5h offline time per level • Base 8h, max 10.5h",
+  ru:"Даёт +0,5 ч офлайн-времени за уровень • База 8 ч, макс. 10,5 ч",
+  tr:"Seviye başına +0,5 sa çevrimdışı süre • Temel 8 sa, maks. 10,5 sa"
+};
+try{
+  for(var sprache in kuehlTexte){
+    if(window.WOERTER && WOERTER[sprache]){
+      WOERTER[sprache]["Bringt +5% Offline Einnahmen pro Level • Max 30%"]=kuehlTexte[sprache];
+    }
+  }
+  uebersetzeSeite();
+}catch(e){}
+</script>
 </body>
 </html>
