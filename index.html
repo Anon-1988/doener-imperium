@@ -1835,5 +1835,20 @@ document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden" && !window._resetLaeuft) speichern();
 });
 </script>
+<script>
+// Outfit-Schloss dauerhaft bis Stadt 3
+setInterval(function(){
+  try{
+    document.querySelectorAll("button").forEach(function(b){
+      if(b.textContent.indexOf("👕")>=0 || b.textContent.indexOf("Outfit")>=0){
+        b.style.display="";
+        var hatSchloss=b.textContent.indexOf("🔒")>=0;
+        if(S.stadt<2 && !hatSchloss) b.textContent=b.textContent.trim()+" 🔒";
+        if(S.stadt>=2 && hatSchloss) b.textContent=b.textContent.replace("🔒","").trim();
+      }
+    });
+  }catch(e){}
+},300);
+</script>
 </body>
 </html>
