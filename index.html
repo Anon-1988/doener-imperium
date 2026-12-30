@@ -1835,22 +1835,6 @@ window.addEventListener("beforeunload",function(){ if(!window._resetLaeuft) spei
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden" && !window._resetLaeuft) speichern();
 });
-
-// Kühlschrank-Text in allen Sprachen
-var kuehlTexte={
-  de:"Bringt +0,5 Std. Offline-Zeit pro Level • Basis 8 Std., Max 10,5 Std.",
-  en:"Adds +0.5h offline time per level • Base 8h, max 10.5h",
-  ru:"Даёт +0,5 ч офлайн-времени за уровень • База 8 ч, макс. 10,5 ч",
-  tr:"Seviye başına +0,5 sa çevrimdışı süre • Temel 8 sa, maks. 10,5 sa"
-};
-try{
-  for(var sprache in kuehlTexte){
-    if(window.WOERTER && WOERTER[sprache]){
-      WOERTER[sprache]["Bringt +5% Offline Einnahmen pro Level • Max 30%"]=kuehlTexte[sprache];
-    }
-  }
-  uebersetzeSeite();
-}catch(e){}
 </script>
 </body>
 </html>
