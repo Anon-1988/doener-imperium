@@ -1839,14 +1839,11 @@ document.addEventListener("visibilitychange",function(){
 // Outfit-Schloss dauerhaft bis Stadt 3
 setInterval(function(){
   try{
-    document.querySelectorAll("button").forEach(function(b){
-      if(b.textContent.indexOf("👕")>=0 || b.textContent.indexOf("Outfit")>=0){
-        b.style.display="";
-        var hatSchloss=b.textContent.indexOf("🔒")>=0;
-        if(S.stadt<2 && !hatSchloss) b.textContent=b.textContent.trim()+" 🔒";
-        if(S.stadt>=2 && hatSchloss) b.textContent=b.textContent.replace("🔒","").trim();
-      }
-    });
+    var b=document.getElementById("btn-outfit");
+    if(!b) return;
+    b.style.display="";
+    var soll=outfitFreigeschaltet() ? "👔<br>Outfit" : "🔒<br>Outfit";
+    if(b.innerHTML!==soll) b.innerHTML=soll;
   }catch(e){}
 },300);
 </script>
