@@ -1849,20 +1849,77 @@ document.addEventListener("visibilitychange",function(){
 })();
 </script>
 <script>
-// Patch 13a: Ali-Texte als Popup, 4 Sprachen
+// Patch 13a Teil 1: Ali-Texte de/en/tr/ru
+window.ALI_T={
+messer5:["Wow! Das Messer schneidet das Fleisch wie Butter! Stell dir vor, was ein noch besseres Messer kann. Wir brauchen mehr Investitionen!","Wow! The knife cuts the meat like butter! Imagine what an even better knife could do. We need more investments!","Vay! Bıçak eti tereyağı gibi kesiyor! Daha iyi bir bıçak neler yapar düşün. Daha fazla yatırım lazım!","Вау! Нож режет мясо как масло! Представь, что сделает нож ещё лучше. Нужны инвестиции!"],
+messer10:["Hast du das gesehen? Das Fleisch hat sich fast freiwillig geschnitten!","Did you see that? The meat almost cut itself!","Gördün mü? Et neredeyse kendi kendine kesildi!","Видел? Мясо почти само порезалось!"],
+messer25:["Dieses Messer ist jetzt gefährlicher als meine Schwiegermutter. Und das heißt was!","This knife is now more dangerous than my mother-in-law. And that means something!","Bu bıçak artık kayınvalidemden tehlikeli. Bu çok şey demek!","Этот нож теперь опаснее моей тёщи. А это о чём-то говорит!"],
+messer50:["Chef, das Fleisch sieht das Messer und fällt von alleine runter!","Boss, the meat sees the knife and falls down by itself!","Şef, et bıçağı görünce kendiliğinden düşüyor!","Шеф, мясо видит нож и само падает!"],
+einhorn:["EINHORNFLEISCH! Chef, das glitzert! Sag niemandem, woher wir das haben!","UNICORN MEAT! Boss, it sparkles! Tell nobody where we got it!","TEK BOYNUZLU AT ETİ! Şef, parlıyor! Kimseye söyleme nereden aldık!","МЯСО ЕДИНОРОГА! Шеф, оно блестит! Никому не говори, откуда оно!"],
+geraet1:["DerGerät ist da! Er schneidet, er dreht, er beschwert sich nie. Fast wie ich, nur leiser.","DerGerät is here! It cuts, it spins, it never complains. Almost like me, just quieter.","DerGerät geldi! Kesiyor, dönüyor, şikayet etmiyor. Benim gibi, sadece sessiz.","DerGerät здесь! Режет, крутится, не жалуется. Как я, только тише."],
+geraet5:["DerGerät arbeitet schneller als mein Cousin. Und der rennt, wenn er Geld sieht!","DerGerät works faster than my cousin. And he runs when he sees money!","DerGerät kuzenimden hızlı. Kuzenim para görünce koşar!","DerGerät быстрее моего брата. А он бежит, когда видит деньги!"],
+geraet10:["Ich glaube, DerGerät träumt nachts von Döner. Genau wie ich.","I think DerGerät dreams of döner at night. Just like me.","Bence DerGerät geceleri döner rüyası görüyor. Tıpkı benim gibi.","Думаю, DerGerät ночью видит сны о дёнере. Как и я."],
+geraet25:["Chef, DerGerät hat meine Arbeit gemacht UND meine Pause genommen!","Boss, DerGerät did my work AND took my break!","Şef, DerGerät işimi yaptı VE molamı aldı!","Шеф, DerGerät сделал мою работу И забрал мой перерыв!"],
+stand2:["Ein zweiter Stand?! Wir sind jetzt offiziell eine Kette. Klein, aber stolz!","A second stand?! We are officially a chain now. Small but proud!","İkinci tezgah mı?! Artık resmen bir zinciriz. Küçük ama gururlu!","Вторая точка?! Мы теперь официально сеть. Маленькая, но гордая!"],
+stand3:["Drei Stände! Bald brauche ich ein Fahrrad. Oder einen Hubschrauber. Investieren wir?","Three stands! Soon I need a bike. Or a helicopter. Shall we invest?","Üç tezgah! Yakında bisiklet lazım. Ya da helikopter. Yatırım yapalım mı?","Три точки! Скоро нужен велосипед. Или вертолёт. Инвестируем?"],
+stand5:["Fünf Stände! Die Konkurrenz weint. Klang wie Zwiebeln schneiden.","Five stands! The competition is crying. Sounded like cutting onions.","Beş tezgah! Rakip ağlıyor. Soğan kesme sesine benziyordu.","Пять точек! Конкуренты плачут. Звучало как резка лука."],
+stand10:["Zehn Stände, Chef! Ich brauche eine Landkarte für mein Imperium!","Ten stands, boss! I need a map for my empire!","On tezgah, şef! İmparatorluğum için harita lazım!","Десять точек, шеф! Нужна карта моей империи!"],
+getraenk1:["Getränke! Jetzt spülen die Kunden den Knoblauch runter und bestellen gleich noch einen Döner. Genial!","Drinks! Now customers wash down the garlic and order another döner. Genius!","İçecekler! Müşteriler sarımsağı yıkayıp bir döner daha söylüyor. Dahice!","Напитки! Теперь клиенты запивают чеснок и заказывают ещё дёнер. Гениально!"],
+pommes1:["Pommes! Jetzt riecht der ganze Stand nach Glück. Und die Kunden bestellen gleich doppelt!","Fries! Now the whole stand smells like happiness. And customers order double!","Patates kızartması! Tezgah mutluluk kokuyor. Müşteriler çift söylüyor!","Картошка фри! Теперь вся точка пахнет счастьем. А клиенты заказывают двойную!"],
+legend:["Chef... dieses Outfit glänzt so stark, das Fleisch trägt jetzt Sonnenbrille.","Boss... this outfit shines so bright, the meat wears sunglasses now.","Şef... bu kıyafet o kadar parlıyor ki et güneş gözlüğü takıyor.","Шеф... этот наряд так блестит, что мясо в солнцезащитных очках."],
+quest:["Quest geschafft! Ich würde dich umarmen, aber meine Hände sind voller Soße.","Quest done! I would hug you, but my hands are full of sauce.","Görev tamam! Sarılırdım ama ellerim sos dolu.","Задание выполнено! Обнял бы тебя, но руки в соусе."],
+zurueck:["Chef! Du warst weg! Ich habe dem Spieß von dir erzählt. Er hat dich vermisst. Ich auch ein bisschen.","Boss! You were gone! I told the spit about you. It missed you. Me too, a little.","Şef! Yoktun! Şişe senden bahsettim. Seni özledi. Ben de biraz.","Шеф! Тебя не было! Я рассказывал вертелу о тебе. Он скучал. Я тоже немного."]
+};
+</script>
+<script>
+// Patch 13a Teil 2: Ali-Popup Logik
 (function(){
-var T={
-messer5:{de:"Wow! Das Messer schneidet das Fleisch wie Butter! Stell dir vor, was ein noch besseres Messer kann. Wir brauchen mehr Investitionen!",en:"Wow! The knife cuts the meat like butter! Imagine what an even better knife could do. We need more investments!",tr:"Vay! Bıçak eti tereyağı gibi kesiyor! Daha iyi bir bıçağın neler yapabileceğini düşün. Daha fazla yatırım lazım!",ru:"Вау! Нож режет мясо как масло! Представь, что сделает нож ещё лучше. Нужны новые инвестиции!"},
-messer10:{de:"Hast du das gesehen? Das Fleisch hat sich fast freiwillig geschnitten! Weiter so, aber ein schärferes Messer wäre noch besser.",en:"Did you see that? The meat almost cut itself voluntarily! Keep going, but a sharper knife would be even better.",tr:"Gördün mü? Et neredeyse kendi kendine kesildi! Devam et, ama daha keskin bir bıçak daha iyi olurdu.",ru:"Видел? Мясо почти само порезалось! Продолжай, но нож поострее был бы ещё лучше."},
-messer25:{de:"Dieses Messer ist jetzt offiziell gefährlicher als meine Schwiegermutter. Und das heißt was!",en:"This knife is now officially more dangerous than my mother-in-law. And that means something!",tr:"Bu bıçak artık resmen kayınvalidemden daha tehlikeli. Bu çok şey demek!",ru:"Этот нож теперь официально опаснее моей тёщи. А это о чём-то говорит!"},
-messer50:{de:"Chef, das Fleisch sieht das Messer und fällt schon von alleine runter. Ich mache hier gar nichts mehr!",en:"Boss, the meat sees the knife and falls down by itself. I'm not doing anything here anymore!",tr:"Şef, et bıçağı görünce kendiliğinden düşüyor. Ben artık hiçbir şey yapmıyorum!",ru:"Шеф, мясо видит нож и само падает. Я тут больше ничего не делаю!"},
-einhorn:{de:"EINHORNFLEISCH! Chef, das glitzert! Sag niemandem, woher wir das haben. Niemandem!",en:"UNICORN MEAT! Boss, it sparkles! Don't tell anyone where we got it. Nobody!",tr:"TEK BOYNUZLU AT ETİ! Şef, parlıyor! Kimseye nereden aldığımızı söyleme. Kimseye!",ru:"МЯСО ЕДИНОРОГА! Шеф, оно блестит! Никому не говори, откуда оно у нас. Никому!"},
-geraet1:{de:"DerGerät ist da! Er schneidet, er dreht, er beschwert sich nie. Fast wie ich, nur leiser.",en:"DerGerät is here! It cuts, it spins, it never complains. Almost like me, just quieter.",tr:"DerGerät geldi! Kesiyor, dönüyor, hiç şikayet etmiyor. Neredeyse benim gibi, sadece daha sessiz.",ru:"DerGerät здесь! Режет, крутится, никогда не жалуется. Почти как я, только тише."},
-geraet5:{de:"DerGerät arbeitet schneller als mein Cousin. Und der rennt, wenn er Geld sieht!",en:"DerGerät works faster than my cousin. And he runs when he sees money!",tr:"DerGerät kuzenimden hızlı çalışıyor. Kuzenim para görünce koşar!",ru:"DerGerät работает быстрее моего двоюродного брата. А он бежит, когда видит деньги!"},
-geraet10:{de:"Ich glaube, DerGerät träumt nachts von Döner. Genau wie ich. Wir verstehen uns.",en:"I think DerGerät dreams of döner at night. Just like me. We understand each other.",tr:"Bence DerGerät geceleri döner rüyası görüyor. Tıpkı benim gibi. Birbirimizi anlıyoruz.",ru:"Думаю, DerGerät ночью видит сны о дёнере. Как и я. Мы понимаем друг друга."},
-geraet25:{de:"Chef, DerGerät hat gerade meine Arbeit gemacht UND meine Pause genommen. Frechheit!",en:"Boss, DerGerät just did my work AND took my break. The nerve!",tr:"Şef, DerGerät hem işimi yaptı HEM molamı aldı. Ne cüret!",ru:"Шеф, DerGerät сделал мою работу И забрал мой перерыв. Какая наглость!"},
-stand2:{de:"Ein zweiter Stand?! Chef, wir sind jetzt offiziell eine Kette. Eine sehr kleine, aber stolze Kette!",en:"A second stand?! Boss, we are now officially a chain. A very small but proud chain!",tr:"İkinci bir tezgah mı?! Şef, artık resmen bir zinciriz. Çok küçük ama gururlu bir zincir!",ru:"Вторая точка?! Шеф, мы теперь официально сеть. Очень маленькая, но гордая!"},
-stand3:{de:"Drei Stände! Bald brauche ich ein Fahrrad, um alle zu besuchen. Oder einen Hubschrauber. Investieren wir?",en:"Three stands! Soon I'll need a bike to visit them all. Or a helicopter. Shall we invest?",tr:"Üç tezgah! Hepsini ziyaret etmek için yakında bisiklet lazım. Ya da helikopter. Yatırım yapalım mı?",ru:"Три точки! Скоро мне понадобится велосипед, чтобы всех обойти. Или вертолёт. Инвестируем?"},
-stand5:{de:"Fünf Stände! Die Konkurrenz weint. Ich habe es gehört. Es klang wie Zwiebeln schneiden.",en:"Five stands! The competition is crying. I heard it. It sounded like cutting onions.",tr:"Beş tezgah! Rakip ağlıyor. Duydum. Soğan kesme sesine benziyordu.",ru:"Пять точек! Конкуренты плач
+var T=window.ALI_T;if(!T)return;
+var queue=[],offen=false;
+function idx(){var m={de:0,en:1,tr:2,ru:3};try{return m[sprache]||0;}catch(e){return 0;}}
+function zeige(){
+ if(offen||!queue.length)return;offen=true;
+ var key=queue.shift();if(!T[key]){offen=false;zeige();return;}
+ var ok=["Verstanden, Ali!","Got it, Ali!","Anlaşıldı, Ali!","Понял, Али!"][idx()];
+ var d=document.createElement("div");
+ d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
+ d.innerHTML='<div style="background:#fff;border-radius:20px;padding:20px;max-width:340px;text-align:center;border:3px solid #ffd6e8"><div style="font-size:44px">🧑‍🍳</div><b style="font-size:17px">Ali</b><p style="font-size:15px;font-weight:700;color:#444">'+T[key][idx()]+'</p><button style="background:#d9f9d4;color:#1a5c2a;border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px;width:100%">'+ok+'</button></div>';
+ d.querySelector("button").onclick=function(){d.remove();offen=false;zeige();};
+ document.body.appendChild(d);
+}
+function sag(k){queue.push(k);zeige();}
+function bed(){
+ return{
+ messer5:S.grill.lvl>=5,messer10:S.grill.lvl>=10,messer25:S.grill.lvl>=25,messer50:S.grill.lvl>=50,
+ einhorn:!!S.einhorn,
+ geraet1:S.kasse.lvl>=1,geraet5:S.kasse.lvl>=5,geraet10:S.kasse.lvl>=10,geraet25:S.kasse.lvl>=25,
+ stand2:S.staende>=2,stand3:S.staende>=3,stand5:S.staende>=5,stand10:S.staende>=10,
+ getraenk1:S.getraenk.lvl>=1,pommes1:S.pommes&&S.pommes.lvl>=1
+ };
+}
+var erstes=!S.aliTexte2;if(erstes)S.aliTexte2={};
+var b0=bed();
+for(var k in b0){
+ if(erstes&&b0[k]&&k!="messer5"&&k!="getraenk1"&&k!="pommes1")S.aliTexte2[k]=1;
+}
+function legendN(){var n=0;try{for(var i=0;i<OUTFITS.length;i++)if(OUTFITS[i].sel=="legend"&&S.outfits.indexOf(OUTFITS[i].id)>=0)n++;}catch(e){}return n;}
+function questN(){var n=0;try{S.tagesQuests.concat(S.storyQuests).forEach(function(q){if(q.fertig)n++;});}catch(e){}return n;}
+var lastL=legendN(),lastQ=questN();
+try{
+ var letzt=+(localStorage.getItem("aliLetzterBesuch")||0);
+ if(letzt&&Date.now()-letzt>3*3600000)setTimeout(function(){sag("zurueck");},1500);
+ localStorage.setItem("aliLetzterBesuch",Date.now());
+ setInterval(function(){localStorage.setItem("aliLetzterBesuch",Date.now());},60000);
+}catch(e){}
+setInterval(function(){
+ try{
+  var b=bed();
+  for(var k in b)if(b[k]&&!S.aliTexte2[k]){S.aliTexte2[k]=1;sag(k);if(window.speichern)speichern();}
+  var l=legendN();if(l>lastL)sag("legend");lastL=l;
+  var q=questN();if(q>lastQ)sag("quest");lastQ=q;
+ }catch(e){}
+},1000);
+})();
+</script>
 </body>
 </html>
