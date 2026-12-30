@@ -267,7 +267,7 @@ setHTML("btn-outfit",outfitFrei?"👔<br>Outfit":"🔒<br>Outfit");
 var zb=document.getElementById("zielBox"); if(zb){ zb.style.display=frei?"block":"none"; }
 var sh=document.getElementById("startHinweis"); if(sh){ sh.style.display=frei?"none":"block"; }
 var qf=document.getElementById("questFloat"); if(qf){ qf.style.display=frei?"block":"none"; }
-setText("startNoch",Math.max(0,25-S.klicks));
+setText("startNoch",Math.max(0,20-S.klicks));
 var sg=document.getElementById("shopGesperrt"); if(sg){ sg.style.display=shopFrei?"none":"block"; }
 var og=document.getElementById("outfitGesperrt"); if(og){ og.style.display=outfitFrei?"none":"block"; }
 setText("shopNoch",fmt(Math.max(0,5000000-Math.floor(S.gesamt)))+" €");
