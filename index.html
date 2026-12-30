@@ -430,7 +430,8 @@ renderEinhorn(); updateTabs();
 if(S.klicks>=25 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
 function aliSagen(t){ setText("aliText",t); if(S.vib && navigator.vibrate){ navigator.vibrate(15); } }
 var vergangen=Math.floor((Date.now()-S.zeit)/1000);
-var offlineSekunden=Math.min(vergangen,28800);
+var offlineMax=28800+((S.tech&&S.tech.kuehlTech)||0)*1800;
+var offlineSekunden=Math.min(vergangen,offlineMax);
 if(vergangen>60 && proSek()>0){
   var b=Math.floor(proSek()*offlineSekunden*offlineMulti());
   S.geld+=b;
