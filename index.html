@@ -427,7 +427,7 @@ function tagesBetrag(){ if(S.tagesAnzahl==0){ return 50000; } return 50000 + S.p
 function einhornKaufen(){ if(stadtIndex()<4){ alert("Einhorn-Döner erst ab Stadt 5 (Einhorn-Planet)!"); return; } var preis=Math.floor(500000000*kostenMulti()); if(S.einhorn){ alert("Schon freigeschaltet!"); return; } if(S.gesamt<500000000 || S.geld<preis){ alert("Brauchst "+fmt(preis)+" €! Aus echten Einhörnern!"); return; } S.geld-=preis; S.einhorn=true; aliSagen("EINHORN-FLEISCH! 3x Geld! Aus echten Einhörnern!"); alert("EINHORN-DÖNER! 3x Geld für immer! Aus echten Einhörnern!"); questsDirty=true; speichern(); renderEinhorn(); }
 function renderEinhorn(){ var neu=einhornAktiv()?"1":"0"; if(neu==lastEinhorn && S.einhorn==lastEinhornHat){ return; } lastEinhorn=neu; lastEinhornHat=S.einhorn; var dw=document.getElementById("doenerWrap"); if(dw){ dw.classList.toggle("einhorn", einhornAktiv()); } setText("spiess",einhornAktiv()?"🦄":"🥙"); setText("fleischMain",einhornAktiv()?"🌈":"🥩"); var eb=document.getElementById("einhornBanner"); if(eb){ eb.style.display=einhornAktiv()?"block":"none"; } if(S.einhorn){ setText("einhornBtn2","Aktiv"); var b2=document.getElementById("einhornBtn2"); if(b2){ b2.disabled=true; } } }
 renderEinhorn(); updateTabs();
-if(S.klicks>=25 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
+if(S.klicks>=20 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
 function aliSagen(t){ setText("aliText",t); if(S.vib && navigator.vibrate){ navigator.vibrate(15); } }
 var vergangen=Math.floor((Date.now()-S.zeit)/1000);
 var offlineMax=28800+((S.tech&&S.tech.kuehlTech)||0)*1800;
