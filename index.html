@@ -419,7 +419,7 @@ function speisekarteWert(w){ if(w=="getraenk"){ return getraenkWert(S.getraenk.l
 function speisekarteSek(w){ return speisekarteWert(w)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*einhornMulti()*einhornKostuemMulti()*(S.werbefrei?2:1); }
 function proKlick(){ return grillWert(S.grill.lvl)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*outfitSpeed()*einhornMulti()*einhornKostuemMulti()*(Date.now()<S.boosterBis?10:1)*(S.werbefrei?2:1); }
 function proSek(){ var b=getraenkWert(S.getraenk.lvl)+pommesWert(S.pommes.lvl)+lahmacunWert(S.lahmacun.lvl)+burgerWert(S.burger.lvl); return b*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*einhornMulti()*einhornKostuemMulti()*(Date.now()<S.boosterBis?10:1)*(S.werbefrei?2:1); }
-function offlineMulti(){ return 0.05 + Math.min(0.25, (S.tech?S.tech.kuehlTech||0:0)*0.05); }
+function offlineMulti(){ return 0.05 + Math.min(0.25, ((S.tech&&S.tech.kuehlTech)||0)*0.025); }
 function standKosten(){ return Math.floor(150000*Math.pow(3.5,S.staende-1)*kostenMulti()); }
 function standFreigeschaltet(){ return berlinOffen() && S.gesamt>=150000; }
 function bisMitternacht(){ var jetzt=new Date(); var mitternacht=new Date(); mitternacht.setHours(24,0,0,0); var diff=mitternacht-jetzt; var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); return h+"h "+m+"m"; }
