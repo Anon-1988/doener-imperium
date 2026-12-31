@@ -1823,7 +1823,7 @@ try{uebersetzeSeite();}catch(e){}
 // Patch: Offline, Städte, 20 Döner
 offlineMulti=function(){ return 0.30; };
 
-var STAEDTE_BASIS=[0,1000000,2400000,4200000,6400000];
+var STAEDTE_BASIS=[0, 1000000, 5000000, 30000000, 170000000];
 for(var i=0;i<STAEDTE.length;i++){
   STAEDTE[i].bis=Math.floor(STAEDTE_BASIS[i]*Math.pow(1.45,S.schwellenPrestige||0));
 }
