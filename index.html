@@ -424,7 +424,7 @@ function standKosten(){ return Math.floor(150000*Math.pow(3.5,S.staende-1)*koste
 function standFreigeschaltet(){ return berlinOffen() && S.gesamt>=150000; }
 function bisMitternacht(){ var jetzt=new Date(); var mitternacht=new Date(); mitternacht.setHours(24,0,0,0); var diff=mitternacht-jetzt; var h=Math.floor(diff/3600000); var m=Math.floor((diff%3600000)/60000); return h+"h "+m+"m"; }
 function tagesBetrag(){ if(S.tagesAnzahl==0){ return 50000; } return 50000 + S.prestige*10000 + stadtIndex()*20000 + (S.runde-1)*50000 + S.tagesAnzahl*5000 + streakBonusProzent()*2000; }
-function einhornKaufen(){ if(stadtIndex()<4){ alert("Einhorn-Döner erst ab Stadt 5 (Einhorn-Planet)!"); return; } var preis=Math.floor(500000000*kostenMulti()); if(S.einhorn){ alert("Schon freigeschaltet!"); return; } if(S.gesamt<500000000 || S.geld<preis){ alert("Brauchst "+fmt(preis)+" €! Aus echten Einhörnern!"); return; } S.geld-=preis; S.einhorn=true; aliSagen("EINHORN-FLEISCH! 3x Geld! Aus echten Einhörnern!"); alert("EINHORN-DÖNER! 3x Geld für immer! Aus echten Einhörnern!"); questsDirty=true; speichern(); renderEinhorn(); }
+function einhornKaufen(){ if(stadtIndex()<4){ alert("Einhorn-Döner erst ab Stadt 5 (Einhorn-Planet)!"); return; } var preis=Math.floor(3700000000*kostenMulti()); if(S.einhorn){ alert("Schon freigeschaltet!"); return; } if(S.gesamt<3700000000 || S.geld<preis){ alert("Brauchst "+fmt(preis)+" €! Aus echten Einhörnern!"); return; } S.geld-=preis; S.einhorn=true; aliSagen("EINHORN-FLEISCH! 3x Geld! Aus echten Einhörnern!"); alert("EINHORN-DÖNER! 3x Geld für immer! Aus echten Einhörnern!"); questsDirty=true; speichern(); renderEinhorn(); }
 function renderEinhorn(){ var neu=einhornAktiv()?"1":"0"; if(neu==lastEinhorn && S.einhorn==lastEinhornHat){ return; } lastEinhorn=neu; lastEinhornHat=S.einhorn; var dw=document.getElementById("doenerWrap"); if(dw){ dw.classList.toggle("einhorn", einhornAktiv()); } setText("spiess",einhornAktiv()?"🦄":"🥙"); setText("fleischMain",einhornAktiv()?"🌈":"🥩"); var eb=document.getElementById("einhornBanner"); if(eb){ eb.style.display=einhornAktiv()?"block":"none"; } if(S.einhorn){ setText("einhornBtn2","Aktiv"); var b2=document.getElementById("einhornBtn2"); if(b2){ b2.disabled=true; } } }
 renderEinhorn(); updateTabs();
 if(S.klicks>=20 && !S.ali25Gesehen && S.durchspiele<1){ setTimeout(function(){ zeigeAli25(); },600); }
@@ -523,7 +523,7 @@ if(S.burger.lvl==0){ setText("burgerLvlText","Nicht gekauft"); setText("burgerBt
 kannKaufenBtn("burgerBtn",S.burger.lvl<maxUpgradeLvl() && S.geld>=Math.floor(S.burger.kosten*kostenMulti()));
 if(S.burger.lvl>=maxUpgradeLvl()){ setText("burgerBtnText","MAX"); }
 setText("burgerSek","Verdienst: "+fmt(Math.floor(speisekarteSek("burger")))+" €/Sek");
-kannKaufenBtn("einhornBtn2",!S.einhorn && stadtIndex()>=4 && S.geld>=Math.floor(500000000*kostenMulti()));
+kannKaufenBtn("einhornBtn2",!S.einhorn && stadtIndex()>=4 && S.geld>=Math.floor(3700000000*kostenMulti()));
 setText("kuehlTechLvl",S.tech.kuehlTech);
 if(berlinOffen()){ setText("kuehlTechKosten",fmt(techKosten("kuehlTech"))+" €"); setText("kuehlLockText",""); } else { setText("kuehlTechKosten","🔒 Berlin"); setText("kuehlLockText","🔒 Erst ab Berlin offen"); }
 kannKaufenBtn("kuehlTechBtn",berlinOffen() && S.tech.kuehlTech<10 && S.geld>=techKosten("kuehlTech"));
@@ -536,7 +536,7 @@ if(Date.now()-lastSave>5000){ lastSave=Date.now(); speichern(); }
 <script>
 // ===== UPDATE: Städte, Balken, Kisten, Werbung, Einhornfleisch =====
 STAEDTE=[{name:"Frankfurt",bis:0,belohnung:0},{name:"Berlin",bis:1000000,belohnung:5000},{name:"Istanbul",bis:5000000,belohnung:0},{name:"New York",bis:30000000,belohnung:0},{name:"Einhorn-Planet",bis:170000000,belohnung:40000}];
-var PRESTIGE_ZIEL=500000000;
+var PRESTIGE_ZIEL=3700000000;
 if(S.einhornfleisch==null){ S.einhornfleisch=false; }
 
 // Der Gerät: 0,5 ohne Upgrade, 0,3 mit Upgrade
