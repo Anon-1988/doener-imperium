@@ -408,7 +408,7 @@ function outfitSpeed(){ if(!S.outfitAktiv){ return 1; } var o=getOutfitById(S.ou
 function einhornAktiv(){ return S.einhorn || Date.now()<S.einhornBis; }
 function einhornMulti(){ if(einhornAktiv()){ return 3; } return 1; }
 function meilensteinAnzahl(lvl){ var ms=[5,15,25,40,70,120,200,400]; var a=0; for(var i=0;i<ms.length;i++){ if(lvl>=ms[i]){ a++; } } return a; }
-function meilensteinMulti(lvl){ return Math.pow(2, meilensteinAnzahl(lvl)); }
+function meilensteinMulti(lvl){ return Math.pow(1.5, meilensteinAnzahl(lvl)); }
 function istMeilenstein(lvl){ var ms=[5,15,25,40,70,120,200,400]; for(var i=0;i<ms.length;i++){ if(ms[i]==lvl){ return true; } } return false; }
 function grillWert(lvl){ return 10 * Math.pow(1.15, lvl); }
 function getraenkWert(lvl){ if(lvl<=0){ return 0; } return lvl*2*meilensteinMulti(lvl); }
