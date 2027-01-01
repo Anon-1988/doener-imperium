@@ -1825,7 +1825,7 @@ var STAEDTE_BASIS=[0, 1000000, 5000000, 30000000, 170000000];
 for(var i=0;i<STAEDTE.length;i++){
   STAEDTE[i].bis=Math.floor(STAEDTE_BASIS[i]*Math.pow(1.45,S.schwellenPrestige||0));
 }
-PRESTIGE_ZIEL=Math.floor(9000000*Math.pow(1.45,S.schwellenPrestige||0));
+PRESTIGE_ZIEL=Math.floor(500000000*Math.pow(1.45,S.schwellenPrestige||0));
 
 window.addEventListener("pagehide",function(){ if(!window._resetLaeuft) speichern(); });
 window.addEventListener("beforeunload",function(){ if(!window._resetLaeuft) speichern(); });
