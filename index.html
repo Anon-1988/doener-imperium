@@ -918,7 +918,7 @@ if(S.schwellenPrestige===undefined){ S.schwellenPrestige=0; }
 kostenMulti=function(){ return Math.pow(1.45,S.schwellenPrestige); };
 prestigeMulti=function(){ return Math.pow(1.35,S.schwellenPrestige); };
 function staedteSkalieren(){
-  var basis=[0,1000000,2200000,3700000,5700000];
+  var basis=[0,1000000,5000000,30000000,170000000];
   var belBasis=[0,5000,0,0,40000];
   for(var i=0;i<STAEDTE.length;i++){
     STAEDTE[i].bis=Math.floor(basis[i]*Math.pow(1.45,S.schwellenPrestige));
