@@ -1915,7 +1915,7 @@ setInterval(function(){
   var b=bed();
   for(var k in b)if(b[k]&&!S.aliTexte2[k]){S.aliTexte2[k]=1;sag(k);if(window.speichern)speichern();}
   var l=legendN();if(l>lastL)sag("legend");lastL=l;
-  var q=questN();if(q>lastQ)sag("quest");lastQ=q;
+  var q=questN();if(q>lastQ&&lastQ==0)sag("quest");lastQ=q;
  }catch(e){}
 },1000);
 })();
