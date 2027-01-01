@@ -411,10 +411,10 @@ function meilensteinAnzahl(lvl){ var ms=[5,15,25,40,70,120,200,400]; var a=0; fo
 function meilensteinMulti(lvl){ return Math.pow(1.5, meilensteinAnzahl(lvl)); }
 function istMeilenstein(lvl){ var ms=[5,15,25,40,70,120,200,400]; for(var i=0;i<ms.length;i++){ if(ms[i]==lvl){ return true; } } return false; }
 function grillWert(lvl){ return 10 * Math.pow(1.15, lvl); }
-function getraenkWert(lvl){ if(lvl<=0){ return 0; } return lvl*2*meilensteinMulti(lvl); }
-function pommesWert(lvl){ if(lvl<=0){ return 0; } return lvl*3*meilensteinMulti(lvl); }
-function lahmacunWert(lvl){ if(lvl<=0){ return 0; } return lvl*5*meilensteinMulti(lvl); }
-function burgerWert(lvl){ if(lvl<=0){ return 0; } return lvl*6*meilensteinMulti(lvl); }
+function getraenkWert(lvl){ if(lvl<=0){ return 0; } return lvl*4*meilensteinMulti(lvl); }
+function pommesWert(lvl){ if(lvl<=0){ return 0; } return lvl*6*meilensteinMulti(lvl); }
+function lahmacunWert(lvl){ if(lvl<=0){ return 0; } return lvl*10*meilensteinMulti(lvl); }
+function burgerWert(lvl){ if(lvl<=0){ return 0; } return lvl*12*meilensteinMulti(lvl); }
 function speisekarteWert(w){ if(w=="getraenk"){ return getraenkWert(S.getraenk.lvl); } if(w=="pommes"){ return pommesWert(S.pommes.lvl); } if(w=="lahmacun"){ return lahmacunWert(S.lahmacun.lvl); } if(w=="burger"){ return burgerWert(S.burger.lvl); } return 0; }
 function speisekarteSek(w){ return speisekarteWert(w)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*einhornMulti()*einhornKostuemMulti()*(S.werbefrei?2:1); }
 function proKlick(){ return grillWert(S.grill.lvl)*standMulti()*prestigeMulti()*titelMulti()*streakMulti()*outfitMulti()*outfitSpeed()*einhornMulti()*einhornKostuemMulti()*(Date.now()<S.boosterBis?10:1)*(S.werbefrei?2:1); }
